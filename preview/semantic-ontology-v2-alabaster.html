@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic Modeling and Ontology · Ontology Lab (V2 preview)</title>
+<style>
+:root{
+  --paper:#f3f0e9; --paper2:#eae6dc; --ink:#0b0e13; --ink2:#141922;
+  --line:#0b0e1426; --line-d:#ffffff24; --mute:#5b6270; --mute-d:#9aa3b2;
+  --cobalt:#2b59ff; --cobalt-l:#7d9bff; --emerald:#10b981; --emerald-l:#34e0a8; --alert:#ff5a3c;
+  --sans:"Helvetica Neue",Inter,"Segoe UI",Arial,sans-serif; --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+em{font-style:normal;color:var(--cobalt)}
+.dark em{color:var(--cobalt-l)}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);position:relative;vertical-align:middle;margin-right:8px}
+.pulse:after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--emerald);animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{transform:scale(3.2);opacity:0}}
+.pulse.blue{background:var(--cobalt)}.pulse.blue:after{background:var(--cobalt)}
+
+/* progress + nav */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--cobalt);transform-origin:left;transform:scaleX(var(--sp,0));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#f3f0e9e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:19px}.brand i{font-style:normal;color:var(--cobalt)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{font-size:14px;text-decoration:none;padding:8px 14px;border:1px solid transparent;transition:all .2s}
+.links a:hover{border-color:var(--line)}
+.links a.cur{background:var(--ink);color:var(--paper)}
+.links a.new:after{content:'NEW';font:600 9px var(--mono);margin-left:8px;color:var(--emerald-l);letter-spacing:.1em}
+.links a.cta{border-color:var(--ink)}
+
+/* layout primitives */
+.sec{position:relative}.dark{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}.fade.on{opacity:1;transform:none}
+/* kinetic headlines: words slide up out of a mask */
+.kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.kw>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.on .kw>span,.kw.on>span{transform:none}
+h1,h2{margin:0;font-weight:600;letter-spacing:-.045em;line-height:.98}
+h1{font-size:clamp(40px,5.4vw,84px)}h2{font-size:clamp(34px,5vw,76px)}
+
+/* hero */
+.hero{padding-top:60px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(calc(100vh - 60px),820px)}
+.hero-l{padding:64px 48px 56px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.idx{display:flex;gap:18px;color:var(--mute)}.idx b{color:var(--ink);font-weight:600}
+.hero-l p.plain{font-size:clamp(18px,1.55vw,22px);line-height:1.5;max-width:560px;margin:28px 0 0;color:#262b35}
+.hero-l p.plain b{font-weight:600;border-bottom:2px solid var(--cobalt)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);text-decoration:none;padding:15px 24px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt);transform:translateY(-2px)}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{color:#fff}
+.btn.blue{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.btn.blue:hover{background:#fff;color:var(--ink)}
+.hero-r{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero-r:before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:40px 40px;opacity:.35;-webkit-mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent)}
+.lab-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line-d);color:var(--mute-d);gap:12px;flex-wrap:wrap}
+.terms{display:flex;gap:0;flex-wrap:wrap}.term{font:600 14px var(--sans);color:var(--paper);background:none;border:1px solid var(--line-d);margin-right:-1px;padding:10px 16px;cursor:pointer;transition:all .25s}
+.term:hover{border-color:var(--cobalt-l)}.term[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.graph{position:relative;flex:1;min-height:420px;padding:10px}.graph svg{width:100%;height:100%;display:block;overflow:visible}
+.edge{stroke:var(--cobalt-l);stroke-width:1.2;stroke-dasharray:3 6;animation:flow 1.4s linear infinite;opacity:.8;transition:opacity .3s}.edge.chord{stroke:#ffffff55;opacity:.5}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.nd{cursor:pointer}.nd rect.b{fill:#10151d;stroke:#ffffff40;stroke-width:1;transition:stroke .25s,fill .25s}.nd text{font:10.5px var(--mono);fill:#e9edf5;text-anchor:middle;transition:opacity .3s}
+.nd .bar{stroke:none}.nd.src .bar{fill:var(--cobalt-l)}.nd.rel .bar{fill:#fff}.nd.rule .bar{fill:var(--emerald-l)}
+.nd:hover rect.b,.nd.sel rect.b{stroke:var(--cobalt-l);fill:#18202d}.nd.rule:hover rect.b,.nd.rule.sel rect.b{stroke:var(--emerald-l)}
+.dim .nd:not(.sel):not(.ctr){opacity:.35}.dim .edge:not(.sel){opacity:.12}.nd,.edge{transition:opacity .3s}
+.nd.ctr rect.b{fill:var(--cobalt);stroke:var(--cobalt-l)}.nd.ctr text{font:600 13px var(--sans);fill:#fff}.nd.swap text{opacity:0}
+.lab-foot{position:relative;padding:20px 24px 24px;border-top:1px solid var(--line-d);min-height:132px}
+.lab-foot .st{color:var(--emerald-l);margin-bottom:8px}.lab-foot p{margin:0;font-size:16px;line-height:1.5;color:#dfe5ef;max-width:560px}.lab-foot small{display:block;margin-top:8px;color:var(--mute-d);font:12px var(--mono)}
+.legend{display:flex;gap:16px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute-d)}.legend i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle}
+
+/* chaos vs clarity */
+.cc-sec{padding:120px 0 0}.cc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding-bottom:48px}.cc-head p{color:var(--mute-d);max-width:460px;margin:0;font-size:18px}
+.cc{position:relative;height:clamp(480px,66vh,680px);overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);--p:50%}
+.layer{position:absolute;inset:0}.clarity{background:var(--ink2);display:grid;place-items:center}
+.chaos{background:#1a1411;clip-path:inset(0 calc(100% - var(--p)) 0 0);overflow:hidden}
+.chaos:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 90px)}
+.tag{position:absolute;top:22px;z-index:3;padding:7px 12px;border:1px solid;font:600 11px var(--mono);letter-spacing:.12em}.tag.l{left:22px;color:var(--alert);border-color:var(--alert);background:#1a1411}.tag.r{right:22px;color:var(--emerald-l);border-color:var(--emerald-l);background:var(--ink2)}
+.frag{position:absolute;font:12.5px/1.45 var(--mono);color:#e8c9a8;white-space:pre;padding:10px 12px;background:#251b15;border:1px solid #5a3b2a;box-shadow:6px 6px 0 #00000055}
+.frag.note{background:#e8c25a;color:#2b2208;border:0;font:600 14px/1.3 var(--sans);white-space:normal;width:170px;box-shadow:5px 7px 0 #0006}
+.frag .x{color:var(--alert)}.frag .y{color:#e8c25a}.err{position:absolute;font:700 11px var(--mono);color:#fff;background:var(--alert);padding:3px 8px;letter-spacing:.08em}
+.sheet{border-collapse:collapse;font:12px var(--mono);color:#e8c9a8}.sheet td,.sheet th{border:1px solid #5a3b2a;padding:5px 10px;text-align:left}.sheet th{background:#33241b;font-weight:600}
+.diag{width:min(92%,980px);height:auto;max-height:86%}.diag text{font-family:var(--sans)}
+.cc-handle{position:absolute;top:0;bottom:0;left:var(--p);width:0;z-index:4}
+.cc-handle:before{content:'';position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 18px #fff8}
+.knob{position:absolute;top:50%;left:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:700 16px var(--mono);box-shadow:0 8px 30px #0008;outline:none}
+.knob:focus-visible{box-shadow:0 0 0 4px var(--cobalt),0 8px 30px #0008}.knob.hint{animation:nudge 2s ease-in-out 1.5s 2}
+@keyframes nudge{50%{transform:scale(1.18)}}
+.cc-cap{display:flex;justify-content:space-between;padding:16px 28px;color:var(--mute-d)}
+
+/* pinned horizontal story */
+.pin{height:min(420vh,3800px);background:var(--paper)}.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-top:60px}
+.pin-head{display:flex;justify-content:space-between;align-items:flex-end;padding:44px 28px 24px;gap:20px}.pin-head h2{font-size:clamp(30px,4.2vw,64px)}
+.count{font:600 clamp(40px,5vw,72px)/1 var(--sans);letter-spacing:-.05em;display:flex;align-items:baseline;gap:6px}.count span{color:var(--mute);font-size:.38em;letter-spacing:0}
+.track{display:flex;gap:0;padding-left:28px;flex:1;min-height:0;will-change:transform;align-items:stretch}
+.card{flex:0 0 min(66vw,600px);border:1px solid var(--line);margin-right:-1px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:var(--paper);transition:background .4s,color .4s;cursor:none}
+.card:hover{background:var(--paper2)}.card .no{font:600 clamp(80px,12vw,170px)/.85 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:-webkit-text-stroke-color .3s}
+.card:hover .no{-webkit-text-stroke-color:var(--cobalt)}.card h3{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05;margin:20px 0 10px;font-weight:600}.card p{margin:0;color:#3b414d;max-width:460px}
+.more{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .5s;margin-top:0}.card.open .more{max-height:200px;opacity:1;margin-top:18px}
+.more div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}.more b{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-bottom:4px}
+.card.open{background:var(--ink);color:var(--paper)}.card.open p{color:#c9d0dc}.card.open .no{-webkit-text-stroke-color:var(--cobalt-l)}.card.open .more div{border-color:#ffffff40}.card.open .more b{color:var(--emerald-l)}
+.pbar{height:2px;background:var(--line);margin:0 28px 28px;position:relative}.pbar i{position:absolute;inset:0;background:var(--cobalt);transform-origin:left;transform:scaleX(var(--pp,0))}
+
+/* bento */
+.bento-sec{padding:120px 0}.bento-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}.bento-head p{max-width:420px;color:var(--mute);margin:0}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.tile{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px;position:relative;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;cursor:none;transition:background .35s,color .35s}
+.tile:hover{background:var(--paper2)}.tile.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:var(--paper)}.tile.big:hover{background:var(--ink2)}.tile.w2{grid-column:span 2}
+.tile h3{margin:10px 0 8px;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;line-height:1.1;font-weight:600}.tile p{margin:0;color:#3b414d;font-size:16px}.tile.big p{color:var(--mute-d)}
+.tile .stat{font:600 clamp(48px,6vw,88px)/.9 var(--sans);letter-spacing:-.06em}.tile .arrow{position:absolute;right:22px;top:22px;font:20px var(--mono);transition:transform .3s var(--ease)}.tile:hover .arrow{transform:translate(4px,-4px)}
+.stat-list{margin-top:26px;border-top:1px solid var(--line-d)}.stat-list div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-d);font-size:17px}.stat-list span:last-child{color:var(--emerald-l);font:12px var(--mono);letter-spacing:.08em}
+
+/* cta + footer */
+.cta{padding:150px 0 110px;text-align:left}.cta h2{max-width:1000px;margin-bottom:40px}.cta p{max-width:520px;color:var(--mute-d);margin:0 0 34px;font-size:19px}
+footer{display:flex;justify-content:space-between;padding:26px 28px;border-top:1px solid var(--line-d);color:var(--mute-d);flex-wrap:wrap;gap:10px}
+
+/* magnetic cursor pill */
+.pill{position:fixed;left:0;top:0;z-index:80;pointer-events:none;padding:10px 18px;border-radius:999px;background:var(--cobalt);color:#fff;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:translate3d(-100px,-100px,0) scale(.4);opacity:0;transition:opacity .25s,scale .25s;white-space:nowrap;margin:-18px 0 0 -40px;box-shadow:0 10px 30px #2b59ff66}.pill.on{opacity:1}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade,.kw>span{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr}.hero-l{border-right:0;padding:48px 22px;border-bottom:1px solid var(--line)}.hero-grid{min-height:0}.graph{min-height:380px}
+ .cc-head{grid-template-columns:1fr}.pin{height:auto}.sticky{position:static;height:auto;padding-top:0}.track{flex-direction:column;padding:0 22px;transform:none!important}.card{flex:none;margin:0 0 -1px;cursor:pointer;min-height:300px}.pbar{display:none}.pin-head{padding:56px 22px 24px}
+ .bento{grid-template-columns:1fr}.tile.big,.tile.w2{grid-column:auto;grid-row:auto}.tile{cursor:pointer}nav{padding:0 16px}.links a:not(.cta):not(.cur):not(.new){display:none}.wrap{padding:0 22px}.pill{display:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<div class="pill" aria-hidden="true">Inspect</div>
+
+<nav aria-label="Main">
+  <a class="brand" href="index.html">Whirld<i>data</i></a>
+  <div class="links">
+    <a href="index.html">Semantic Modeling · V1</a>
+    <a class="cur new" href="semantic-ontology-v2.html" aria-current="page">Ontology Lab · V2</a>
+    <a class="cta" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a call</a>
+  </div>
+</nav>
+
+<!-- 01 HERO -->
+<header class="sec hero">
+  <div class="hero-grid">
+    <div class="hero-l">
+      <div>
+        <div class="idx mono"><span><b>01</b> / Semantic modeling &amp; ontology</span></div>
+        <h1 data-kin="Your AI gives|different *answers*|because your teams|use different|*definitions.*" style="margin-top:28px">Your AI gives different answers because your teams use different definitions.</h1>
+        <p class="plain fade" style="--d:.5s"><b>Semantic modeling</b> means writing down, once, what your business words actually mean: what counts as a "customer", how "margin" is worked out, and how orders, products and contracts connect. Every report, spreadsheet and AI tool then reads from one shared description, instead of each team keeping its own.</p>
+      </div>
+      <div class="btns fade" style="--d:.7s"><a class="btn blue" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a Semantic Audit →</a><a class="btn ghost" href="#chaos">Drag chaos into clarity</a></div>
+    </div>
+    <div class="hero-r">
+      <div class="lab-top mono"><span><i class="pulse blue"></i>Live term resolver</span>
+        <div class="terms" id="terms" role="group" aria-label="Business term">
+          <button class="term" aria-pressed="true" data-t="0">Customer Churn</button><button class="term" aria-pressed="false" data-t="1">Net Margin</button><button class="term" aria-pressed="false" data-t="2">Active Order</button>
+        </div></div>
+      <div class="graph"><svg id="graph" viewBox="0 0 560 470" role="img" aria-label="Knowledge graph for the selected business term"><g id="edges"></g><g id="nodes"></g></svg></div>
+      <div class="lab-foot"><div class="st mono"><i class="pulse"></i><span id="status">Verified meaning</span></div><p id="cap"></p><small id="owner"></small>
+        <div class="legend" style="margin-top:14px"><span><i style="background:var(--cobalt-l)"></i>Source field</span><span><i style="background:#fff"></i>Relationship</span><span><i style="background:var(--emerald-l)"></i>Rule</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 02 CHAOS VS CLARITY -->
+<section class="sec dark cc-sec" id="chaos">
+  <div class="wrap cc-head"><div><div class="mono" style="color:var(--mute-d);margin-bottom:22px">02 / Chaos vs clarity</div><h2 data-kin="Drag the line.|Watch *chaos*|become *clarity.*">Drag the line. Watch chaos become clarity.</h2></div>
+    <p class="fade">On the left, how most companies hold their definitions today: scattered spreadsheets, competing queries and sticky notes. On the right, the same business as one agreed model.</p></div>
+  <div class="cc" id="cc">
+    <div class="layer clarity"><span class="tag r"><i class="pulse"></i>WHIRLDATA ONTOLOGY · VERIFIED</span>
+      <svg class="diag" viewBox="0 0 1000 520" aria-label="A clean ontology model: customer, contract, invoice, ticket, order and shipment, linked by named relationships">
+        <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#7d9bff"/></marker></defs>
+        <g stroke="#7d9bff" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+          <path d="M395 215H245"/><path d="M605 215H755"/><path d="M500 175V105"/><path d="M500 255V335"/><path d="M245 330L390 262" /><path d="M610 262L755 330"/></g>
+        <g font-size="12" fill="#9aa3b2" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"><text x="320" y="205">has</text><text x="680" y="205">receives</text><text x="518" y="145" text-anchor="start">belongs to</text><text x="518" y="302" text-anchor="start">places</text><text x="296" y="284">raises</text><text x="700" y="290">fulfilled by</text></g>
+        <g font-size="16" font-weight="600" text-anchor="middle"><g fill="#2b59ff"><rect x="395" y="175" width="210" height="80"/></g><text x="500" y="222" fill="#fff" font-size="20">Customer</text>
+          <rect x="45" y="175" width="200" height="80" fill="none" stroke="#ffffff55"/><text x="145" y="222" fill="#fff">Contract</text>
+          <rect x="755" y="175" width="200" height="80" fill="none" stroke="#ffffff55"/><text x="855" y="222" fill="#fff">Invoice</text>
+          <rect x="400" y="45" width="200" height="60" fill="none" stroke="#ffffff55"/><text x="500" y="82" fill="#fff">Segment</text>
+          <rect x="400" y="335" width="200" height="60" fill="none" stroke="#ffffff55"/><text x="500" y="372" fill="#fff">Order</text>
+          <rect x="45" y="330" width="200" height="60" fill="none" stroke="#ffffff55"/><text x="145" y="367" fill="#fff">Ticket</text>
+          <rect x="755" y="330" width="200" height="60" fill="none" stroke="#ffffff55"/><text x="855" y="367" fill="#fff">Shipment</text></g>
+        <g transform="translate(270 430)"><rect width="460" height="64" fill="#0b0e13" stroke="#34e0a8"/><circle cx="24" cy="32" r="5" fill="#34e0a8"/>
+          <text x="42" y="28" font-size="13" fill="#34e0a8" font-family="ui-monospace,Consolas,monospace" letter-spacing="1">ACTIVE CUSTOMER · ONE DEFINITION</text>
+          <text x="42" y="49" font-size="14" fill="#e9edf5">Paid invoice in the last 90 days, no cancelled contract. 9,150 everywhere.</text></g>
+      </svg></div>
+    <div class="layer chaos" aria-hidden="true"><span class="tag l">● CHAOS · 14 CONFLICTS</span>
+      <div class="frag" style="left:3%;top:15%;transform:rotate(-2deg)"><table class="sheet"><tr><th>Report</th><th>Active cust.</th><th>Owner</th></tr><tr><td>Sales_final_v3.xlsx</td><td>12,400</td><td>?</td></tr><tr><td>Finance Q3</td><td>9,150</td><td>Dave</td></tr><tr><td>Board pack (adj)</td><td>10,800</td><td>—</td></tr><tr><td>CRM export</td><td class="x">#REF!</td><td>NULL</td></tr></table></div>
+      <div class="frag" style="left:5%;top:60%;transform:rotate(1.5deg)">SELECT COUNT(*) FROM crm.accounts
+WHERE status = 'A'          <span class="y">-- sales</span>
+
+SELECT COUNT(DISTINCT cust_id)
+FROM billing.invoices
+WHERE paid_at &gt; now() - 90   <span class="y">-- finance</span></div>
+      <div class="frag note" style="left:34%;top:20%;transform:rotate(-4deg)">Which revenue? gross, net or "adjusted"?</div>
+      <div class="frag" style="left:30%;top:56%;transform:rotate(2.5deg)"><span class="x">-- TODO: ask Dave what "active" means</span>
+-- cust_final_FINAL2 (copy)
+-- do NOT delete, used by board pack
+WHERE region IN ('EMEA','Europe','EU')</div>
+      <div class="frag note" style="left:41%;top:72%;transform:rotate(3deg);background:#f08a6c">Delayed = late vs promise or vs ETA?</div>
+      <div class="err" style="left:28%;top:12%">DUPLICATE</div><div class="err" style="left:15%;top:52%">NO OWNER</div><div class="err" style="left:44%;top:50%">CONFLICT</div>
+    </div>
+    <div class="cc-handle"><div class="knob hint" id="knob" role="slider" tabindex="0" aria-label="Compare chaos and clarity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⟷</div></div>
+  </div>
+  <div class="cc-cap mono"><span>← Raw, conflicting sources</span><span>One verified model →</span></div>
+</section>
+
+<!-- 03 PINNED HORIZONTAL STORY -->
+<section class="sec pin" id="how">
+  <div class="sticky">
+    <div class="pin-head"><div><div class="mono" style="color:var(--mute);margin-bottom:16px">03 / How we work</div><h2 data-kin="Four steps, from|arguments to *agreement*">Four steps, from arguments to agreement</h2></div><div class="count"><b id="cur">01</b><span>/ 04</span></div></div>
+    <div class="track" id="track">
+      <article class="card" data-inspect><div><div class="no">01</div><h3>Audit &amp; Term Discovery</h3><p>We talk to the people who use your terms and collect the definitions already in use across documents, spreadsheets and code.</p></div><div class="more"><div><b>You get</b>A term inventory: every definition found, who uses it, and where they conflict.</div></div></article>
+      <article class="card" data-inspect><div><div class="no">02</div><h3>Entity &amp; Relationship Mapping</h3><p>We agree one meaning per term, name any genuine variants, and map how customers, orders, assets and policies connect.</p></div><div class="more"><div><b>You get</b>An agreed meaning for each term, with a named owner and explicit variants.</div></div></article>
+      <article class="card" data-inspect><div><div class="no">03</div><h3>Knowledge Graph / Semantic Layer Build</h3><p>We write the terms, links and rules into one governed model that software can read.</p></div><div class="more"><div><b>You get</b>A governed model of terms, relationships and rules that systems can query.</div></div></article>
+      <article class="card" data-inspect><div><div class="no">04</div><h3>AI &amp; BI Integration</h3><p>We connect the model to your reports, search and AI, so every answer uses the same meaning.</p></div><div class="more"><div><b>You get</b>Reports, search and AI that read from the model and cite the definition behind each answer.</div></div></article>
+      <div style="flex:0 0 12vw"></div>
+    </div>
+    <div class="pbar"><i></i></div>
+  </div>
+</section>
+
+<!-- 04 BENTO -->
+<section class="sec bento-sec">
+  <div class="wrap">
+    <div class="bento-head"><div><div class="mono" style="color:var(--mute);margin-bottom:22px">04 / In practice</div><h2 data-kin="What changes when|meaning is *agreed*">What changes when meaning is agreed</h2></div><p class="fade">Illustrative status for the example terms, plus two real engagements.</p></div>
+    <div class="bento">
+      <div class="tile big" data-inspect><div><div class="mono" style="color:var(--emerald-l)"><i class="pulse"></i>All example terms verified</div><h3 style="font-size:clamp(28px,3.2vw,46px);margin-top:18px">One definition per term. One owner. One answer.</h3><p>Departmental reports stop contradicting each other because they all read the same model.</p></div>
+        <div class="stat-list"><div><span>Customer Churn</span><span>● VERIFIED</span></div><div><span>Net Margin</span><span>● VERIFIED</span></div><div><span>Active Order</span><span>● VERIFIED</span></div></div></div>
+      <a class="tile w2" href="#" data-inspect><span class="arrow">↗</span><div class="mono" style="color:var(--cobalt)">Semantic modeling</div><div><h3>Turning a trading philosophy into data</h3><p>Non-technical traders had a philosophy for WTI oil futures. We turned their rules into a model that could be tested against data.</p></div></a>
+      <a class="tile w2" href="#" data-inspect><span class="arrow">↗</span><div class="mono" style="color:var(--cobalt)">Data streamlining</div><div><h3>From a data warehouse to real-time order prioritisation</h3><p>A CO2 supplier asked for a data warehouse. The real need was logistics optimisation, solved with a self-learning model.</p></div></a>
+      <div class="tile" data-inspect><div class="mono" style="color:var(--mute)">Traceable</div><div><div class="stat">Cited</div><p style="margin-top:10px">AI answers point to the definition behind them.</p></div></div>
+      <div class="tile" data-inspect><div class="mono" style="color:var(--mute)">Accountable</div><div><div class="stat">Owned</div><p style="margin-top:10px">Every term has a named person who decides what it means.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CTA -->
+<section class="sec dark cta">
+  <div class="wrap"><div class="mono" style="color:var(--mute-d);margin-bottom:26px">05 / The next step</div>
+    <h2 data-kin="Talk to the people|who would do the *work.*">Talk to the people who would do the work.</h2>
+    <p class="fade">We start with the terms behind one report or decision your teams argue about.</p>
+    <a class="btn blue fade" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a Semantic Audit →</a></div>
+</section>
+<footer class="dark mono"><span>Whirldata · Semantic modeling &amp; ontology</span><span>Ontology Lab · V2 preview</span></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches,ALL=location.hash.indexOf('#all')===0;
+
+  /* kinetic headlines: words rise out of a mask. "|" = line break, *x* = accent */
+  $$('[data-kin]').forEach(function(h){
+    var n=0,out=h.dataset.kin.split('|').map(function(line){return line.split(' ').map(function(w){
+      var m=w.match(/^\*(.+?)\*(.*)$/),t=m?'<em>'+m[1]+'</em>'+m[2]:w;return'<span class="kw"><span style="--i:'+(n++)+'">'+t+'</span></span>';}).join(' ');}).join('<br>');
+    h.setAttribute('aria-label',h.textContent);h.innerHTML=out;h.classList.add('kinh');
+  });
+  var rev=$$('.fade,.kinh');
+  if(ALL)rev.forEach(function(n){n.classList.add('on')});
+  try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.2});rev.forEach(function(n){io.observe(n)})}catch(_){rev.forEach(function(n){n.classList.add('on')})}
+
+  /* ---------- live term resolver: SVG knowledge graph that rewires ---------- */
+  var TERMS=[
+   {name:'Customer Churn',def:'A customer with no paid invoice for 90 days and no open renewal.',owner:'Owner: Head of Customer Success · 6 links resolved',
+    nodes:[['crm.accounts.status','src','Sales flags accounts active or lapsed here.'],['billing.invoices.paid_at','src','Finance measures the last payment date.'],['support.tickets.closed','src','Support records cancellation requests.'],['Customer → has → Contract','rel','A customer holds one or more contracts.'],['Customer → in → Segment','rel','Churn is reported per segment.'],['No payment 90 days = churn','rule','The single rule every report applies.']],
+    lay:[[95,80],[95,235],[95,390],[465,110],[465,360],[465,235]]},
+   {name:'Net Margin',def:'Invoiced amount minus discounts, refunds and direct costs, in the period earned.',owner:'Owner: Finance Controller · 6 links resolved',
+    nodes:[['erp.gl_lines.amount','src','The ledger holds booked amounts.'],['sales.orders.discount','src','Discounts are agreed at order time.'],['finance.refunds.amount','src','Refunds are subtracted after the fact.'],['Order → generates → Invoice','rel','Each invoice traces back to an order.'],['Invoice → reduced by → Refund','rel','Refunds reduce the original invoice.'],['Net of discounts + refunds','rule','Gross and net are never mixed.']],
+    lay:[[100,55],[280,55],[460,55],[110,415],[450,415],[95,235]]},
+   {name:'Active Order',def:'An order that has been placed and is not yet both delivered and invoiced.',owner:'Owner: Operations Manager · 6 links resolved',
+    nodes:[['oms.orders.status','src','The order system tracks placement.'],['wms.shipments.shipped_at','src','The warehouse records dispatch.'],['billing.invoices.issued_at','src','Billing records when it was invoiced.'],['Order → contains → Line Item','rel','Orders are made of line items.'],['Order → fulfilled by → Shipment','rel','Shipments close out orders.'],['Open until delivered + invoiced','rule','Defines when an order stops being active.']],
+    lay:[[95,60],[95,160],[95,260],[465,95],[465,270],[280,410]]}];
+  var CEN=[280,235],NS='http://www.w3.org/2000/svg',edgesG=$('#edges'),nodesG=$('#nodes'),graph=$('#graph'),cur=0,pos=TERMS[0].lay.map(function(p){return p.slice()}),busy=0,sel=-1;
+  function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  var edgeEls=[],nodeEls=[],ctr;
+  var kinds=['src','src','src','rel','rel','rule'],W={src:170,rel:182,rule:184};
+  for(var i=0;i<6;i++){edgeEls.push(mk('line',{class:'edge'},edgesG))}
+  [[3,5],[4,5]].forEach(function(c){var l=mk('line',{class:'edge chord'},edgesG);l._c=c;edgeEls.push(l)});
+  for(i=0;i<6;i++){(function(i){var g=mk('g',{class:'nd '+kinds[i],tabindex:0,role:'button'},nodesG),w=W[kinds[i]];
+    mk('rect',{class:'b',x:-w/2,y:-16,width:w,height:32,rx:2},g);mk('rect',{class:'bar',x:-w/2,y:-16,width:3,height:32},g);g._t=mk('text',{y:4},g);nodeEls.push(g);
+    g.addEventListener('pointerenter',function(){pick(i)});g.addEventListener('pointerleave',function(){pick(-1)});g.addEventListener('focus',function(){pick(i)});g.addEventListener('blur',function(){pick(-1)});g.addEventListener('click',function(){pick(i)});})(i)}
+  ctr=mk('g',{class:'nd ctr',transform:'translate('+CEN+')'},nodesG);mk('rect',{class:'b',x:-92,y:-22,width:184,height:44,rx:2},ctr);ctr._t=mk('text',{y:5},ctr);
+  function place(){nodeEls.forEach(function(g,i){g.setAttribute('transform','translate('+pos[i][0]+','+pos[i][1]+')')});
+    edgeEls.forEach(function(l,i){var a,b;if(l._c){a=pos[l._c[0]];b=pos[l._c[1]]}else{a=CEN;b=pos[i]}l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1])})}
+  function labels(t){var T=TERMS[t];ctr._t.textContent=T.name;nodeEls.forEach(function(g,i){g._t.textContent=T.nodes[i][0]});$('#cap').textContent=T.def;$('#owner').textContent=T.owner;$('#status').textContent='Verified meaning'}
+  function pick(i){sel=i;graph.classList.toggle('dim',i>=0);nodeEls.forEach(function(g,j){g.classList.toggle('sel',j===i)});edgeEls.forEach(function(l,j){l.classList.toggle('sel',j===i||(l._c&&l._c.indexOf(i)>=0&&i>=0))});
+    var T=TERMS[cur];if(i>=0){$('#cap').textContent=T.nodes[i][2];$('#status').textContent=['Source field','Source field','Source field','Relationship','Relationship','Business rule'][i]}else{$('#cap').textContent=T.def;$('#status').textContent='Verified meaning'}}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function go(t){if(t===cur||busy)return;busy=1;pick(-1);var from=pos.map(function(p){return p.slice()}),to=TERMS[t].lay,t0=performance.now(),D=reduce?1:850,swapped=0;
+    nodeEls.concat(ctr).forEach(function(g){g.classList.add('swap')});
+    (function step(now){var k=Math.min(1,(now-t0)/D),e=ease(k);pos=from.map(function(p,i){return[p[0]+(to[i][0]-p[0])*e,p[1]+(to[i][1]-p[1])*e]});place();
+      if(k>=.45&&!swapped){swapped=1;cur=t;labels(t)}
+      if(k<1)requestAnimationFrame(step);else{nodeEls.concat(ctr).forEach(function(g){g.classList.remove('swap')});busy=0;pos=to.map(function(p){return p.slice()})}})(t0)}
+  $('#terms').addEventListener('click',function(ev){var b=ev.target.closest('.term');if(!b)return;var t=+b.dataset.t;$$('.term').forEach(function(x){x.setAttribute('aria-pressed',x===b)});go(t)});
+  place();labels(0);
+
+  /* ---------- chaos vs clarity slider ---------- */
+  var cc=$('#cc'),knob=$('#knob'),P=50,drag=false;
+  function setP(v){P=Math.max(3,Math.min(97,v));cc.style.setProperty('--p',P+'%');knob.setAttribute('aria-valuenow',Math.round(P))}
+  function fromEv(ev){var r=cc.getBoundingClientRect();setP((ev.clientX-r.left)/r.width*100)}
+  cc.addEventListener('pointerdown',function(ev){drag=true;cc.setPointerCapture(ev.pointerId);knob.classList.remove('hint');fromEv(ev)});
+  cc.addEventListener('pointermove',function(ev){if(drag)fromEv(ev)});
+  ['pointerup','pointercancel'].forEach(function(n){cc.addEventListener(n,function(){drag=false})});
+  knob.addEventListener('keydown',function(ev){var s=ev.shiftKey?10:3;if(ev.key==='ArrowLeft'){setP(P-s);ev.preventDefault()}if(ev.key==='ArrowRight'){setP(P+s);ev.preventDefault()}if(ev.key==='Home')setP(3);if(ev.key==='End')setP(97)});
+  setP(50);
+  try{var demo=new IntersectionObserver(function(es){if(es[0].isIntersecting){demo.disconnect();if(reduce)return;var t0=performance.now(),seq=[50,22,78,50];(function s(now){if(drag)return;var k=(now-t0)/2600,i=Math.min(2,Math.floor(k*3)),f=Math.min(1,k*3-i);if(k>=1){setP(50);return}setP(seq[i]+(seq[i+1]-seq[i])*ease(f));requestAnimationFrame(s)})(t0)}},{threshold:.6});demo.observe(cc)}catch(_){}
+
+  /* ---------- sticky horizontal scrollytelling ---------- */
+  var pin=$('#how'),track=$('#track'),cards=$$('.card'),curEl=$('#cur'),tick=false,mq=matchMedia('(min-width:901px)');
+  function frame(){tick=false;
+    var h=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--sp',h>0?scrollY/h:0);
+    if(!mq.matches){track.style.transform='';return}
+    var r=pin.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight))),max=Math.max(0,track.scrollWidth-innerWidth+28);
+    track.style.transform='translate3d('+(-p*max)+'px,0,0)';pin.style.setProperty('--pp',p);
+    var i=Math.min(cards.length-1,Math.round(p*(cards.length-1)));curEl.textContent='0'+(i+1)}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+  var go=location.search.match(/[?&]go=(w+)/);if(go){var t=document.getElementById(go[1]);if(t){t.scrollIntoView({behavior:"instant"});var y=location.search.match(/[?&]dy=(d+)/);if(y)scrollBy(0,+y[1]);frame()}}
+  cards.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open');pillText()})});
+
+  /* ---------- magnetic "Inspect" pill ---------- */
+  var pill=$('.pill'),mx=-100,my=-100,px=-100,py=-100,over=null;
+  function pillText(){if(over)pill.textContent=over.classList.contains('open')?'Close':(over.tagName==='A'?'Open':'Inspect')}
+  if(fine){
+    addEventListener('pointermove',function(ev){mx=ev.clientX;my=ev.clientY;var t=ev.target.closest&&ev.target.closest('[data-inspect]');
+      if(t!==over){over=t;pill.classList.toggle('on',!!t);if(t)pillText()}
+      if(t){var r=t.getBoundingClientRect();mx+=(r.left+r.width/2-ev.clientX)*.1;my+=(r.top+r.height/2-ev.clientY)*.1}},{passive:true});
+    (function loop(){px+=(mx-px)*.18;py+=(my-py)*.18;pill.style.transform='translate3d('+px+'px,'+py+'px,0) scale('+(over?1:.4)+')';requestAnimationFrame(loop)})();
+  }
+})();
+</script>
+</body>
+</html>

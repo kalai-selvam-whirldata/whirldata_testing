@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Engineering · V1 (preview)</title>
+<style>
+@property --sl{syntax:'<number>';inherits:false;initial-value:0}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#100d0a;--amber:#f0a830;--gold-l:#ffd98a;--ink:#f2eadc;--mute:#b9ad9d;--bad:#e5806b;--ok:#34e0a8;--steel:#7d8aa0;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}p{color:var(--mute)}b,em{color:var(--amber);font-style:normal;font-weight:650}
+.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;will-change:transform}
+.o1{width:540px;height:540px;right:-160px;top:6vh;background:#f0a83024}.o2{width:640px;height:640px;left:-240px;top:62vh;background:#f0a8301a}
+.cursor{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,#f0a8301a,transparent);pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}.cursor.on{opacity:1}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--amber),var(--gold-l));transform-origin:left;transform:scaleX(var(--sp,0));z-index:60;box-shadow:0 0 10px var(--amber)}
+main{position:relative;z-index:1}
+.w{max-width:1120px;margin:auto;padding:90px 24px}
+.eb{color:var(--amber);letter-spacing:.16em;font-size:12px;font-weight:600;margin:0 0 6px}
+h1,h2{margin:.2em 0 .5em;font-weight:650;letter-spacing:-.02em;line-height:1.08}h1{font-size:clamp(34px,5vw,64px)}h2{font-size:clamp(28px,4vw,48px)}h3{margin:.2em 0;font-size:20px;font-weight:600}
+.sub{max-width:640px;margin:0 0 36px}.lede{font-size:clamp(19px,2vw,24px);line-height:1.55;color:var(--ink);max-width:820px;font-weight:500;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#100d0acc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+.brand{font-weight:700;letter-spacing:-.02em;text-decoration:none}.brand i{font-style:normal;color:var(--amber)}
+.tabs{display:flex;gap:6px;align-items:center}.tabs a{color:var(--mute);text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:all .25s;white-space:nowrap}
+.tabs a:hover{color:var(--ink);border-color:#ffffff24}.tabs a.cur{background:#ffffff12;color:var(--ink);border-color:#f0a83055}.tabs .sep{width:1px;height:20px;background:#ffffff22;margin:0 6px}
+.kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.kw>span{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:left bottom;transition:transform 1.05s var(--ease);transition-delay:calc(var(--i)*65ms)}.on .kw>span{transform:none}
+.fade{opacity:0;transform:translateY(26px);transition:opacity .9s ease var(--d,0s),transform .9s var(--ease) var(--d,0s)}.fade.on{opacity:1;transform:none}
+.glass{position:relative;--mx:50%;--my:50%;--sl:0;--ang:0deg;border:1px solid #ffffff1c;border-radius:24px;
+ background:radial-gradient(300px circle at var(--mx) var(--my),rgba(255,222,150,calc(var(--sl)*.22)),transparent 70%),linear-gradient(145deg,rgba(240,168,48,.09),rgba(255,255,255,.035));
+ backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:inset 0 1px 0 #ffffff26,0 18px 60px #0008;transition:--sl .4s ease,border-color .4s,box-shadow .4s}
+.glass:hover{--sl:1}
+.glass:after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 52%,rgba(255,214,140,calc(.25 + var(--sl)*.75)) 72%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.btn{display:inline-block;background:var(--amber);color:#14110e;padding:14px 30px;border-radius:999px;font-weight:650;text-decoration:none;margin:0 14px 12px 0;will-change:transform;transition:box-shadow .3s}.btn:hover{box-shadow:0 12px 36px #f0a83055}.btn.ghost{background:#ffffff0d;color:var(--ink);border:1px solid #ffffff30}.btn.ghost:hover{box-shadow:none;border-color:var(--amber)}
+
+/* hero + command canvas */
+.hero{position:relative;overflow:hidden}.hero .w{padding-top:130px;padding-bottom:40px;position:relative}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent);mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
+.canvas{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);gap:0;margin-top:34px;overflow:hidden}
+.canvas>div{padding:24px}.cv-l{border-right:1px solid #ffffff14}.cv-r{border-left:1px solid #ffffff14;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.corner{position:absolute;width:16px;height:16px;border:2px solid var(--amber);opacity:.7;z-index:2}.c1{left:10px;top:10px;border-right:0;border-bottom:0}.c2{right:10px;top:10px;border-left:0;border-bottom:0}.c3{left:10px;bottom:10px;border-right:0;border-top:0}.c4{right:10px;bottom:10px;border-left:0;border-top:0}
+.stat{margin-bottom:16px}.stat .k{color:var(--mute)}.stat .v{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--bad);transition:color .4s}.canvas[data-ok="1"] .stat .v{color:var(--amber)}
+.status{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--bad);color:var(--bad);margin-bottom:18px;transition:all .4s}.canvas[data-ok="1"] .status{border-color:var(--ok);color:var(--ok)}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.radar{width:100%;height:auto;display:block;max-height:480px}.sweep{transform-origin:230px 230px;animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rg{fill:none;stroke:#ffffff1f;stroke-width:1}.spoke{stroke:#ffffff14}.lbl{font:10px ui-monospace,Consolas,monospace;fill:#8f8577}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#0005;border:1px solid #ffffff1c;gap:4px}.seg button{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:0;padding:10px 8px;border-radius:10px;cursor:pointer;transition:all .3s}
+.seg button[aria-pressed=true]{background:var(--amber);color:#14110e}
+.dial{width:100%;margin:14px 0 4px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bad),var(--amber),var(--ok));outline:none;cursor:pointer}
+.dial::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--amber);box-shadow:0 0 20px #f0a830aa}.dial::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--amber)}
+.ends{display:flex;justify-content:space-between;color:var(--mute)}.spark{width:100%;height:70px;display:block;margin-top:8px}.spark polyline{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linejoin:round;transition:stroke .4s}.canvas[data-ok="1"] .spark polyline{stroke:var(--amber)}
+.note{font-size:13px;margin:12px 0 0}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.prob{padding:26px}.prob h3{display:flex;gap:10px}.prob h3:before{content:'!';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e5806b33;color:var(--bad);font-size:14px;flex:none;margin-top:2px}.prob p{margin:.4em 0 0;font-size:16px}
+
+/* pinned horizontal depth-of-field timeline */
+.pin{height:460vh;position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-top:56px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 28px 10px;gap:20px;flex-wrap:wrap}.ph h2{font-size:clamp(28px,3.8vw,56px);margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{padding:6px 14px;border-radius:999px;border:1px solid #ffffff22;color:var(--mute);font-size:13px;transition:all .4s}.steps span.on{border-color:var(--amber);color:#14110e;background:var(--amber);font-weight:650}
+.track{display:flex;gap:28px;padding:0 0 0 max(28px,calc(50vw - 290px));flex:1;align-items:center;will-change:transform}
+.pc{flex:0 0 min(78vw,580px);height:min(56vh,440px);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;will-change:transform,filter,opacity;transform-origin:center}
+.pc .no{font-size:clamp(54px,7vw,92px);line-height:.9;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--amber);letter-spacing:-.04em}.pc h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 6px;letter-spacing:-.02em}.pc p{margin:0;font-size:17px}
+.pc ul{list-style:none;margin:12px 0 0;padding:0}.pc li{padding:7px 0;border-top:1px solid #ffffff14;font-size:15px;color:#d8cdbd}.pc li:before{content:'→ ';color:var(--amber)}
+.pc.act{border-color:var(--amber);box-shadow:0 0 46px #f0a83055,0 0 0 1px #f0a830aa,inset 0 1px 0 #ffffff30}
+.pbar{height:2px;background:#ffffff14;margin:0 28px 26px;position:relative}.pbar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--pp,0));box-shadow:0 0 10px var(--amber)}
+
+/* lens */
+.lens{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px;align-items:start}.ly{display:flex;flex-direction:column;gap:12px}
+.lyb{font:inherit;text-align:left;color:var(--ink);cursor:pointer;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.lyb b{color:var(--ink);font-size:18px}.lyb small{display:block;color:var(--mute);font-size:13px;font-weight:400}.dotc{width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);flex:none}
+.lyb.sel{border-color:var(--amber);box-shadow:0 0 40px #f0a83044,inset 0 1px 0 #ffffff30;background:linear-gradient(145deg,#f0a83030,#f0a8300d)}
+.lp{padding:26px 28px}.lp .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chip{padding:5px 12px;border-radius:999px;border:1px solid var(--ok);color:var(--ok);transition:all .3s}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.fix{border-color:var(--amber);color:var(--amber)}
+.tr{width:100%;height:150px;display:block;margin:14px 0;background:#0004;border-radius:14px;border:1px solid #ffffff14}.tr rect{transition:none}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 18px}.tl span{padding:8px 6px;text-align:center;border-radius:10px;border:1px solid #ffffff1c;color:var(--mute);font-size:13px;transition:all .3s}.tl span.on{border-color:var(--amber);color:var(--gold-l);background:#f0a8301f}
+.lp h4{margin:14px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}.lp p.t{margin:0;color:#d8cdbd;font-size:17px}
+
+/* results + cta */
+.res .r{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid #ffffff1c}.res .r:last-child{border-bottom:1px solid #ffffff1c}.res .k{color:var(--amber)}.res h3{font-size:clamp(21px,2.4vw,32px);margin:0;line-height:1.15}.res p{margin:0;font-size:17px}
+.cta .band{padding:76px 24px;text-align:center;border-color:#f0a83055;box-shadow:0 0 100px #f0a83022;background:linear-gradient(145deg,#f0a83032,#f0a8300b)}.cta .band p:not(.eb){margin:0 auto 18px;max-width:540px}.cta .w{padding-bottom:120px}
+footer{padding:26px 28px;border-top:1px solid #ffffff14;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade,.kw>span{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.canvas{grid-template-columns:1fr}.cv-l,.cv-r{border:0}.cv-l{order:2;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.cv-r{order:3}.probs{grid-template-columns:1fr}.lens{grid-template-columns:1fr}.res .r{grid-template-columns:1fr;gap:4px}
+ .pin{height:auto}.stick{position:static;height:auto;padding-top:0}.track{flex-direction:column;padding:0 22px;transform:none!important}.pc{flex:none;width:100%;height:auto;min-height:280px;filter:none!important;opacity:1!important;transform:none!important}.pbar{display:none}.ph{padding:56px 22px 16px}
+ .w{padding:64px 22px}.hero .w{padding-top:100px}nav{padding:0 12px}.brand,.tabs .sep,.tabs .sm{display:none}.tabs a{padding:7px 10px;font-size:13px}.tl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div><div class="orb o1"></div><div class="orb o2"></div><div class="cursor" aria-hidden="true"></div>
+<nav aria-label="Main"><a class="brand" href="cloud-engineering-v1.html">Whirld<i>data</i></a>
+ <div class="tabs"><a class="cur" href="cloud-engineering-v1.html" aria-current="page">Cloud V1</a><a href="cloud-engineering-v2.html">Cloud V2</a><a href="software-engineering-v1.html">Software V1</a><a href="software-engineering-v2.html" class="sm">V2</a><a href="software-engineering-v3.html" class="sm">V3</a><span class="sep"></span><a class="sm" href="index.html">Semantic V1</a><a class="sm" href="semantic-ontology-v2.html">Semantic V2</a></div></nav>
+
+<main>
+<!-- HERO + SIMULATOR -->
+<section class="hero" id="top"><div class="w">
+ <p class="eb">CLOUD ENGINEERING</p>
+ <h1 data-kin="Secure, observable,|*right-sized* infrastructure.">Secure, observable, right-sized infrastructure.</h1>
+ <p class="lede fade" style="--d:.5s">Most companies pay for cloud servers that sit idle, find out about outages from their customers, and add security as an afterthought. Whirldata designs and runs cloud infrastructure that is <b>secure by default</b>, <b>visible in real time</b> and <b>sized to what you actually use</b>, so you stop overpaying and stop being surprised.</p>
+ <div class="glass canvas fade" id="cv" data-ok="0" style="--d:.3s">
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+  <div class="cv-l"><div class="status mono" id="st"><i></i><span id="stt">Cloud sprawl · unstable</span></div>
+   <div class="stat"><div class="k mono">Monthly cloud bill</div><div class="v" id="m1">$84,200</div></div>
+   <div class="stat"><div class="k mono">Wasted on idle resources</div><div class="v" id="m2">$31,600</div></div>
+   <div class="stat"><div class="k mono">Idle capacity</div><div class="v" id="m3">62%</div></div>
+   <div class="stat"><div class="k mono">Slowest 5% of requests</div><div class="v" id="m4">840 ms</div></div></div>
+  <div class="cv-c"><svg class="radar" id="rd" viewBox="0 0 460 460" role="img" aria-label="Live telemetry radar: servers shown as nodes, coloured by load">
+   <defs><radialGradient id="sg" cx="0" cy="0" r="1"><stop offset="0" stop-color="#f0a830" stop-opacity="0"/><stop offset="1" stop-color="#f0a830" stop-opacity=".35"/></radialGradient></defs>
+   <g class="spokes"><line class="spoke" x1="230" y1="30" x2="230" y2="430"/><line class="spoke" x1="30" y1="230" x2="430" y2="230"/></g>
+   <circle class="rg" cx="230" cy="230" r="70"/><circle class="rg" cx="230" cy="230" r="130"/><circle class="rg" cx="230" cy="230" r="190"/>
+   <g class="sweep"><path d="M230 230 L230 40 A190 190 0 0 1 365 95 Z" fill="url(#sg)"/><line x1="230" y1="230" x2="230" y2="40" stroke="#f0a830" stroke-opacity=".6"/></g>
+   <g id="pulses"></g><g id="nodes"></g>
+   <text class="lbl" x="236" y="156">APP</text><text class="lbl" x="236" y="96">DATA</text><text class="lbl" x="236" y="36">EDGE</text></svg></div>
+  <div class="cv-r"><div><div class="mono" style="color:var(--mute);margin-bottom:10px">Cloud posture</div>
+   <div class="seg" id="seg"><button data-v="0" aria-pressed="true">Unoptimized sprawl</button><button data-v="1" aria-pressed="false">Right-sized</button></div>
+   <input class="dial" id="dial" type="range" min="0" max="100" value="0" aria-label="Drag between unoptimized sprawl and right-sized architecture">
+   <div class="ends mono"><span>Sprawl</span><span>Right-sized</span></div></div>
+   <div><div class="mono" style="color:var(--mute)">Response time, live</div><svg class="spark" id="sp" viewBox="0 0 300 70" preserveAspectRatio="none"><polyline points=""/></svg>
+   <p class="note">Illustrative example of a typical engagement. Your numbers come from your own bill and monitoring.</p></div></div>
+ </div>
+ <div style="margin-top:28px"><a class="btn mag" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a cloud review</a><a class="btn ghost mag" href="#pillars">See our four pillars</a></div>
+</div></section>
+
+<!-- PROBLEMS -->
+<section><div class="w"><p class="eb fade">COMMON CLOUD PROBLEMS</p><h2 data-kin="The cloud was meant to *save* money.">The cloud was meant to save money.</h2><p class="sub fade">If any of these sound familiar, your infrastructure has probably grown without a plan.</p>
+ <div class="probs">
+  <article class="glass prob fade"><h3>The bill keeps creeping up, and nobody can explain it.</h3><p>Costs arrive as one big number, with no clear link to which team or product is spending what.</p></article>
+  <article class="glass prob fade" style="--d:.08s"><h3>You pay for servers that sit idle.</h3><p>Machines sized for a peak that happens once a quarter run around the clock the rest of the time.</p></article>
+  <article class="glass prob fade" style="--d:.16s"><h3>Customers notice outages before you do.</h3><p>Without real-time visibility, the first alarm is an angry email or a support ticket.</p></article>
+  <article class="glass prob fade" style="--d:.24s"><h3>Security was added after the fact.</h3><p>Settings were clicked together by hand, nobody can recreate them, and nobody can prove who has access to what.</p></article>
+ </div></div></section>
+
+<!-- PILLARS: horizontal scrubbed depth-of-field timeline -->
+<section class="pin" id="pillars"><div class="stick">
+ <div class="ph"><div><p class="eb" style="margin:0">OUR ENGINEERING PILLARS</p><h2 data-kin="Four pillars, *one* system">Four pillars, one system</h2></div><div class="steps" id="steps"><span class="on">Secure</span><span>Observable</span><span>Right-sized</span><span>Automated</span></div></div>
+ <div class="track" id="track">
+  <article class="glass pc"><div><div class="no">01</div><h3>Security &amp; Zero-Trust</h3><p>Nobody and nothing is trusted by default. Every person and every system proves who it is and gets only the access it needs.</p></div><ul><li>Least-privilege access for every account</li><li>Data encrypted in storage and in transit</li><li>Audit trail ready for your next review</li></ul></article>
+  <article class="glass pc"><div><div class="no">02</div><h3>Full-Stack Observability</h3><p>You see what is happening in your systems as it happens, from the network edge to the database, with alerts that reach the right person.</p></div><ul><li>Dashboards your whole team can read</li><li>Alerts on trends, not just failures</li><li>Problems found before customers notice</li></ul></article>
+  <article class="glass pc"><div><div class="no">03</div><h3>FinOps &amp; Cost Optimization</h3><p>We match capacity to real demand and make every pound or dollar of cloud spend traceable to the team and product that uses it.</p></div><ul><li>Idle and oversized resources removed</li><li>Costs tagged by team and product</li><li>Budget alerts before the bill arrives</li></ul></article>
+  <article class="glass pc"><div><div class="no">04</div><h3>Infrastructure-as-Code</h3><p>Your whole environment is written down as code, so it can be reviewed, repeated and rebuilt in minutes instead of rebuilt by hand.</p></div><ul><li>Every change reviewed and recorded</li><li>Identical test and live environments</li><li>Recovery from disaster you can rehearse</li></ul></article>
+  <div style="flex:0 0 40vw"></div>
+ </div><div class="pbar"><i></i></div></div></section>
+
+<!-- LENS -->
+<section id="lens"><div class="w"><p class="eb fade">INCIDENT &amp; OBSERVABILITY LENS</p><h2 data-kin="See problems *before* your users do">See problems before your users do</h2><p class="sub fade">Hover or tap a layer of your system. Watch its live health trace, then see how a problem is caught and fixed without anyone noticing.</p>
+ <div class="lens"><div class="ly" id="ly"></div>
+  <div class="glass lp fade" style="--d:.1s"><div class="top"><h3 id="lt">Network Edge</h3><span class="chip mono" id="chip">● Healthy</span></div>
+   <svg class="tr" id="tr" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Live health trace"></svg>
+   <div class="tl mono" id="tl"><span>1 Signal</span><span>2 Alert</span><span>3 Auto-fix</span><span>4 Users unaffected</span></div>
+   <h4>What could go wrong</h4><p class="t" id="lw"></p><h4>How we stop it</h4><p class="t" id="lh"></p></div></div></div></section>
+
+<!-- RESULTS -->
+<section><div class="w res"><p class="eb fade">REAL BUSINESS RESULTS</p><h2 data-kin="What changes for *you*">What changes for you</h2><div style="height:18px"></div>
+ <div class="r fade"><span class="k mono">01</span><h3>Lower, predictable bills</h3><p>You pay for what you use, you can see who is using it, and the monthly number stops being a surprise.</p></div>
+ <div class="r fade"><span class="k mono">02</span><h3>Problems found before customers notice</h3><p>Real-time visibility and smart alerts turn outages into quiet fixes instead of headlines.</p></div>
+ <div class="r fade"><span class="k mono">03</span><h3>Security you can prove</h3><p>Access, encryption and change history are recorded, so audits and customer questionnaires stop being a scramble.</p></div>
+ <div class="r fade"><span class="k mono">04</span><h3>Changes ship safely, every time</h3><p>Because everything is code, new environments and updates are repeatable, reviewed and reversible.</p></div></div></section>
+
+<section class="cta"><div class="w"><div class="glass band fade"><p class="eb">THE NEXT STEP</p><h2 data-kin="Find out what your cloud *really* costs.">Find out what your cloud really costs.</h2><p>We start with a short review of your bill, your monitoring and your access setup, and tell you plainly where the waste and the risk are.</p><a class="btn mag" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a cloud review</a></div></div></section>
+</main>
+<footer><span>Whirldata · Cloud engineering</span><span>Cloud V1 preview</span></footer>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg',R=document.documentElement,Q=location.search,ALL=location.hash.indexOf('#all')===0;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function lerp(a,b,t){return a+(b-a)*t}function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function qv(k){var m=Q.match(new RegExp('[?&]'+k+'=([0-9.]+)'));return m?+m[1]:null}
+if(Q.indexOf('static=1')>=0){var st0=document.createElement('style');st0.textContent='*{transition:none!important;animation:none!important}';document.head.appendChild(st0)}
+
+/* kinetic headings, reveals */
+$$('[data-kin]').forEach(function(h){var n=0,emo=false;h.innerHTML=h.dataset.kin.split('|').map(function(l){return l.split(' ').map(function(w){var o=w.charAt(0)==='*',c=w.charAt(w.length-1)==='*',cl=w.replace(/^\*|\*$/g,'');if(o)emo=true;var t=emo?'<em>'+cl+'</em>':cl;if(c)emo=false;return'<span class="kw"><span style="--i:'+(n++)+'">'+t+'</span></span>'}).join(' ')}).join('<br>');h.setAttribute('aria-label',h.dataset.kin.replace(/[*|]/g,' '));h.classList.add('kinh')});
+var rev=$$('.fade,.kinh');$$('.hero .kinh,.hero .fade').forEach(function(n){setTimeout(function(){n.classList.add('on')},120)});
+rev=rev.filter(function(n){return!n.closest('.hero')});if(ALL)rev.forEach(function(n){n.classList.add('on')});
+try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.2});rev.forEach(function(n){io.observe(n)})}catch(_){rev.forEach(function(n){n.classList.add('on')})}
+
+/* glass specular, magnetic buttons, cursor glow */
+var cur=$('.cursor'),cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy,mags=$$('.mag'),mp=mags.map(function(){return{x:0,y:0,tx:0,ty:0}});
+if(fine)addEventListener('pointermove',function(ev){tx=ev.clientX;ty=ev.clientY;cur.classList.add('on');var g=ev.target.closest&&ev.target.closest('.glass');
+ if(g){var r=g.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;g.style.setProperty('--mx',x+'px');g.style.setProperty('--my',y+'px');g.style.setProperty('--ang',(Math.atan2(y-r.height/2,x-r.width/2)*180/Math.PI+90).toFixed(1)+'deg')}
+ mags.forEach(function(m,i){var r=m.getBoundingClientRect(),dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),R0=Math.max(r.width,r.height)*.9;if(Math.hypot(dx,dy)<R0){mp[i].tx=dx*.32;mp[i].ty=dy*.4}else{mp[i].tx=0;mp[i].ty=0}})},{passive:true});
+(function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;if(fine&&!reduce)cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';mags.forEach(function(m,i){var p=mp[i];p.x+=(p.tx-p.x)*.18;p.y+=(p.ty-p.y)*.18;m.style.transform='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,0)'});requestAnimationFrame(loop)})();
+var o1=$('.o1'),o2=$('.o2'),hooks=[],tick=false;
+function update(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;R.style.setProperty('--sp',h>0?y/h:0);if(!reduce){o1.style.transform='translateY('+(y*-.12)+'px)';o2.style.transform='translateY('+(y*-.2)+'px)'}hooks.forEach(function(f){f(y)})}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}},{passive:true});addEventListener('resize',update);
+var so=Q.match(/[?&]solo=([a-z0-9]+)/);if(so)$$('main>section').forEach(function(x){if(x.id!==so[1])x.style.display='none'});
+
+/* ---------- 1. over-provisioned vs right-sized simulator ---------- */
+var cv=$('#cv'),nodesG=$('#nodes'),pulsesG=$('#pulses'),T=0,TT=0,touched=false,vis1=true;
+var POS=[[70,20],[70,140],[70,260],[130,0],[130,90],[130,180],[130,270],[190,10],[190,82],[190,154],[190,226],[190,298]];
+var SPR=[92,8,15,97,12,88,6,95,10,18,90,7],KEEP=[1,0,1,1,0,1,0,1,0,0,1,0],TAR=[62,58,66,70,60,64,55,68,57,62,69,60],BASE=[11,11,12,13,13,14,13,14,14,13,15,13];
+var nd=POS.map(function(p,i){var a=p[1]*Math.PI/180,x=230+Math.cos(a-Math.PI/2)*p[0],y=230+Math.sin(a-Math.PI/2)*p[0];
+ var g=mk('g',{},nodesG),h=mk('circle',{cx:x,cy:y,r:20,fill:'#f0a830','fill-opacity':0},g),c=mk('circle',{cx:x,cy:y,r:BASE[i],'stroke-width':2},g),o=mk('circle',{cx:x,cy:y,r:BASE[i]+6,fill:'none','stroke-dasharray':'2 4',stroke:'#ffffff40','stroke-opacity':0},g);return{g:g,h:h,c:c,o:o,x:x,y:y}});
+var pl=[0,1,2].map(function(){return mk('circle',{cx:230,cy:230,r:10,fill:'none','stroke-width':2},pulsesG)});
+function col(l){var S=[125,138,160],A=[240,168,48],B=[229,128,107],c;if(l<35)c=[lerp(S[0],A[0],l/35),lerp(S[1],A[1],l/35),lerp(S[2],A[2],l/35)];else if(l<70)c=A;else{var k=(l-70)/30;c=[lerp(A[0],B[0],k),lerp(A[1],B[1],k),lerp(A[2],B[2],k)]}return'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')'}
+var sp=$('#sp polyline'),spv=[];for(var i=0;i<60;i++)spv.push(.2);
+function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:0})}
+var seg=$$('#seg button'),dial=$('#dial'),lastS=0;
+function setT(v,user){TT=v;if(user)touched=true;dial.value=Math.round(v*100);seg.forEach(function(b){b.setAttribute('aria-pressed',(+b.dataset.v===(v>=.5?1:0)))})}
+seg.forEach(function(b){b.addEventListener('click',function(){setT(+b.dataset.v,true)})});dial.addEventListener('input',function(){touched=true;TT=dial.value/100;T=TT;seg.forEach(function(b){b.setAttribute('aria-pressed',(+b.dataset.v===(TT>=.5?1:0)))})});
+var q0=qv('t');if(q0!==null){setT(q0,true);T=q0}
+function sim(t){var s=t/1000,k=ease(clamp(T,0,1));
+ nd.forEach(function(n,i){var noise=Math.sin(s*(1.3+i*.37)+i)*Math.cos(s*.7+i*2);var l=lerp(SPR[i]+noise*6,TAR[i]+noise*4,k);l=clamp(l,2,100);var keep=KEEP[i],op=keep?1:1-k*.9,r=BASE[i]*(.8+l/220)+(l>80?Math.sin(s*7+i)*1.5*(1-k):0);
+  n.c.setAttribute('r',r.toFixed(2));n.c.setAttribute('fill',col(l));n.c.setAttribute('fill-opacity',keep?.85:lerp(.75,.12,k));n.c.setAttribute('stroke',col(l));n.c.setAttribute('stroke-opacity',op);
+  n.h.setAttribute('fill-opacity',(l>80?.28*(1-k):.0));n.h.setAttribute('r',(18+Math.sin(s*6+i)*3).toFixed(1));n.g.style.opacity=op;n.o.setAttribute('stroke-opacity',keep?0:k*.5)});
+ var per=lerp(1.1,2.6,k),rc=k>.5?'rgb(240,168,48)':'rgb(229,128,107)';pl.forEach(function(p,j){var u=((s/per+j/3+(k<.5?Math.sin(s*3+j)*.08*(1-k):0))%1+1)%1;p.setAttribute('r',(10+u*180).toFixed(1));p.setAttribute('stroke',rc);p.setAttribute('stroke-opacity',((1-u)*lerp(.55,.3,k)).toFixed(3));p.setAttribute('stroke-width',lerp(2.6,1.4,k))});
+ var lat=lerp(840,180,k),spike=Math.max(0,Math.sin(s*2.3)*Math.sin(s*5.1)-.35)*(1-k)*1100,v=lat+Math.sin(s*9)*lerp(160,12,k)+spike;if(Math.floor(s*14)!==lastS){lastS=Math.floor(s*14);spv.push(clamp(v/1600,.02,1));spv.shift()}
+ sp.setAttribute('points',spv.map(function(y,i){return(i*300/59).toFixed(1)+','+(66-y*62).toFixed(1)}).join(' '));
+ $('#m1').textContent='$'+fmt(lerp(84200,51900,k));$('#m2').textContent='$'+fmt(lerp(31600,2100,k));$('#m3').textContent=Math.round(lerp(62,9,k))+'%';$('#m4').textContent=Math.round(lerp(840,180,k))+' ms';
+ var ok=k>.5;cv.dataset.ok=ok?1:0;$('#stt').textContent=ok?'Right-sized · stable':'Cloud sprawl · unstable'}
+try{new IntersectionObserver(function(es){vis1=es[0].isIntersecting}).observe(cv)}catch(_){}
+var auto0=performance.now();
+(function s1(now){if(vis1){if(!touched&&!reduce&&now-auto0>3500&&TT===0){setT(1,false)}T+=(TT-T)*(reduce?1:.035);if(Math.abs(TT-T)<.002)T=TT;sim(now)}requestAnimationFrame(s1)})(performance.now());
+
+/* ---------- 2. horizontal scrubbed timeline with depth of field ---------- */
+var pin=$('#pillars'),track=$('#track'),pcs=$$('.pc'),stp=$$('#steps span'),pbar=pin,mq=matchMedia('(min-width:961px)');
+function pillars(){if(!mq.matches){return}var r=pin.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-innerHeight),0,1),pq=qv('g');if(pq!==null)p=pq/3;
+ var first=pcs[0],last=pcs[pcs.length-1],w=pcs[0].offsetWidth+28,dist=w*(pcs.length-1);track.style.transform='translate3d('+(-p*dist)+'px,0,0)';pin.style.setProperty('--pp',p);
+ var vc=innerWidth/2,best=0,bd=1e9;pcs.forEach(function(c,i){var b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-vc);if(d<bd){bd=d;best=i}var f=clamp(1-d/(innerWidth*.42),0,1);f=f*f*(3-2*f);
+  c.style.filter=f>.97?'none':'blur('+((1-f)*5).toFixed(2)+'px)';c.style.opacity=(.32+.68*f).toFixed(3);c.style.transform='scale('+(.88+.12*f).toFixed(3)+')';c.classList.toggle('act',f>.9)});
+ stp.forEach(function(s,i){s.classList.toggle('on',i===best)})}
+hooks.push(pillars);addEventListener('load',pillars);
+
+/* ---------- 3. incident & observability lens ---------- */
+var LY=[
+ {n:'Network Edge',s:'The front door of your system',w:'A traffic surge or an attack overwhelms the front door, and pages slow to a crawl for every customer at once.',h:'Traffic is filtered and spread across locations. We watch response times continuously and add capacity automatically before pages slow down.',sig:'Response times start to climb'},
+ {n:'Compute & Containers',s:'The servers that run your apps',w:'An app runs out of memory at 2am and customers start seeing error pages while the team is asleep.',h:'Health checks restart unhealthy containers on their own, capacity scales with demand, and we alert on worrying trends, not only on failures.',sig:'Memory use trending past safe limits'},
+ {n:'Data Pipelines',s:'How data moves between systems',w:'A nightly data load fails silently, and on Monday the reports everyone relies on are wrong.',h:'Every pipeline reports how fresh and how complete its data is. If anything is late or looks odd, the right person is alerted and the job retries by itself.',sig:'Data arrives late and incomplete'},
+ {n:'IAM & Compliance',s:'Who can access what',w:'A forgotten account or an over-generous permission quietly becomes the way an attacker gets in.',h:'Access is least-privilege by default, risky permissions are flagged continuously, and every change is recorded, so you are audit-ready all year.',sig:'Unusual permission or login detected'}];
+var ly=$('#ly'),tr=$('#tr'),chip=$('#chip'),tls=$$('#tl span'),sel=0,t0=performance.now(),vis3=false,bars=[],N=100;
+LY.forEach(function(l,i){var b=document.createElement('button');b.className='glass lyb'+(i?'':' sel');b.innerHTML='<span><b>'+l.n+'</b><small>'+l.s+'</small></span><i class="dotc"></i>';b.onpointerenter=function(){pick(i)};b.onfocus=function(){pick(i)};b.onclick=function(){pick(i)};ly.appendChild(b)});
+for(var i=0;i<N;i++)bars.push(mk('rect',{x:i*6,width:4,rx:1},tr));
+mk('line',{x1:0,x2:600,y1:100,y2:100,stroke:'#ffffff22','stroke-dasharray':'4 6'},tr);
+var vals=[];for(i=0;i<N;i++)vals.push(.25);
+function pick(i){sel=i;t0=performance.now();$$('.lyb').forEach(function(b,j){b.classList.toggle('sel',j===i)});$('#lt').textContent=LY[i].n;$('#lw').textContent=LY[i].w;$('#lh').textContent=LY[i].h}
+pick(0);var qy=qv('l');if(qy!==null)pick(qy);
+try{new IntersectionObserver(function(es){vis3=es[0].isIntersecting}).observe($('.lens'))}catch(_){vis3=true}
+var acc=0,lastT=performance.now(),CY=8;
+(function s3(now){if(vis3||ALL){var dt=(now-lastT)/1000;acc+=dt*22;var ph=((now-t0)/1000)%CY,env=0,step=-1,state='ok';
+ if(ph>2&&ph<3.6){env=(ph-2)/1.6;step=0;state='bad'}else if(ph>=3.6&&ph<4.2){env=1;step=1;state='bad'}else if(ph>=4.2&&ph<5.8){env=1-(ph-4.2)/1.6;step=2;state='fix'}else if(ph>=5.8&&ph<7.4){step=3;state='ok'}
+ var qs=qv('s');if(qs!==null){ph=qs;env=ph<3?.9:0;step=ph<3?1:3;state=ph<3?'bad':'ok'}
+ while(acc>=1){acc-=1;var n=.22+Math.sin(now/300+vals.length)*.04+Math.random()*.05;vals.push(clamp(n+env*.62,0,1));vals.shift()}
+ vals.forEach(function(v,i){var b=bars[i],h=8+v*120,hot=v>.55;b.setAttribute('y',(140-h).toFixed(1));b.setAttribute('height',h.toFixed(1));b.setAttribute('fill',hot?'#e5806b':(state==='fix'&&i>N-30?'#ffd98a':'#f0a830'));b.setAttribute('fill-opacity',(.35+i/N*.65).toFixed(2))});
+ chip.className='chip mono'+(state==='bad'?' bad':state==='fix'?' fix':'');chip.textContent=state==='bad'?(step===0?'● '+LY[sel].sig:'● Alert sent to engineer'):state==='fix'?'● Auto-remediation running':'● Healthy';
+ tls.forEach(function(s,i){s.classList.toggle('on',i===step)});$$('.dotc').forEach(function(d,j){var c=j===sel&&state==='bad'?'#e5806b':'#34e0a8';d.style.background=c;d.style.boxShadow='0 0 12px '+c})}lastT=now;requestAnimationFrame(s3)})(performance.now());
+update();
+})();
+</script>
+</body>
+</html>

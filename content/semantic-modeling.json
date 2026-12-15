@@ -1,0 +1,131 @@
+{
+  "status": "draft",
+  "title": "Semantic modeling and ontology",
+  "description": "Agree what your business terms mean and encode the rules your systems must respect, so reports and AI give consistent answers.",
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "SEMANTIC MODELING AND ONTOLOGY",
+      "heading": "Your AI gives different answers\nbecause your teams use different definitions.",
+      "lead": "We turn the terms your business runs on into one shared model that people, reports and AI all read from.",
+      "cta": {
+        "label": "Book a call",
+        "href": "https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit"
+      },
+      "secondary": {
+        "label": "See our work",
+        "href": "/work"
+      },
+      "image": {
+        "src": "/images/v1-semantic-glass-nodes.jpg",
+        "alt": "Glowing amber nodes joined by thin lines to frosted glass panels, a network of connected terms",
+        "focus": "60% 50%"
+      },
+      "imageLayout": "background"
+    },
+    {
+      "type": "symptoms",
+      "eyebrow": "SIGNS YOU NEED THIS",
+      "heading": "What it looks like day to day",
+      "items": [
+        "Finance and sales report different revenue for the same quarter.",
+        "An assistant answers a policy question differently depending on which document it finds.",
+        "Every new dashboard starts with a debate about what a field means.",
+        "New hires take months to learn what the data actually means."
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "HOW WE WORK",
+      "heading": "Our approach",
+      "items": [
+        {
+          "title": "Map the vocabulary",
+          "body": "Interview the people who use the terms and collect the definitions already in use, in documents, spreadsheets and code."
+        },
+        {
+          "title": "Resolve the conflicts",
+          "body": "Agree one meaning per term, or name the variants explicitly, with an owner for each."
+        },
+        {
+          "title": "Encode the model",
+          "body": "Build the ontology or semantic layer: the terms, how they relate, and the rules systems must respect."
+        },
+        {
+          "title": "Connect it",
+          "body": "Wire the model into reporting, search and AI, so every answer uses the same meaning."
+        }
+      ]
+    },
+    {
+      "type": "cardGrid",
+      "eyebrow": "OUR WORK",
+      "heading": "Related work",
+      "columns": 2,
+      "items": [
+        {
+          "tag": "SEMANTIC MODELING",
+          "title": "Turning a trading philosophy into data",
+          "body": "Non-technical traders had a philosophy for WTI oil futures. We turned their rules into a model that could be tested against data.",
+          "href": "/work/oil-futures-analysis"
+        },
+        {
+          "tag": "DATA STREAMLINING",
+          "title": "From a data warehouse to real-time order prioritisation",
+          "body": "A CO2 supplier asked for a data warehouse. The real need was logistics optimisation, solved with a self-learning model.",
+          "href": "/work/logistics-data-warehouse"
+        }
+      ],
+      "link": {
+        "label": "See all our work",
+        "href": "/work"
+      }
+    },
+    {
+      "type": "engagement",
+      "heading": "What an engagement looks like",
+      "items": [
+        {
+          "label": "Starts with",
+          "value": "The terms behind one report or decision that people currently argue about"
+        },
+        {
+          "label": "Who works on it",
+          "value": "A senior data modeler and a consultant who knows your domain, with engineers for integration"
+        },
+        {
+          "label": "What you get",
+          "value": "A documented model, the semantic layer or ontology, and one live use case built on it"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Questions we hear",
+      "items": [
+        {
+          "q": "What is the difference between a semantic layer and a data catalog?",
+          "a": "A data catalog lists what data exists and where it lives. A semantic layer defines what your business terms mean and how to calculate them, so every report, tool and AI model gives the same answer to the same question. AI answers can't be trusted until that layer exists."
+        },
+        {
+          "q": "Do we need an ontology to use AI?",
+          "a": "Not always. You need one when answers depend on how things relate, such as products, policies, assets and people, or when inconsistent definitions already cause wrong answers. For a single, well-defined task, a clear data model is often enough. We tell you which you need before you build either."
+        },
+        {
+          "q": "How does a semantic model help large language models?",
+          "a": "A language model only knows what it is given. Giving it a semantic model alongside your documents supplies agreed definitions and relationships, so it stops guessing what \"active customer\" or \"net revenue\" means and gives answers your teams recognise and can check."
+        }
+      ]
+    },
+    {
+      "type": "ctaBand",
+      "eyebrow": "THE NEXT STEP",
+      "heading": "Talk to the people who would do the work.",
+      "cta": {
+        "label": "Book a call",
+        "href": "https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit"
+      }
+    }
+  ],
+  "ogImage": "/images/og/services-semantic-modeling.jpg"
+}

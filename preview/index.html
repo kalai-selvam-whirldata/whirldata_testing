@@ -1,0 +1,265 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Semantic modeling and ontology (preview)</title>
+<style>@property --sl{syntax:'<number>';inherits:false;initial-value:0}
+:root{--bg:#100d0a;--amber:#f0a830;--ink:#f2eadc;--mute:#b9ad9d;--bad:#e5806b;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+main{position:relative}section{position:relative;z-index:1}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;will-change:transform}
+.o1{width:520px;height:520px;right:-140px;top:8vh;background:#f0a83024}.o2{width:620px;height:620px;left:-220px;top:60vh;background:#f0a8301a}
+.cursor{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,#f0a8301c,transparent);pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;will-change:transform}.cursor.on{opacity:1}
+.w{max-width:880px;margin:auto;padding:70px 24px}.w.wide{max-width:1040px}
+h1{font-size:clamp(32px,4.6vw,56px);line-height:1.08;margin:.3em 0 .6em;font-weight:650;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,48px);line-height:1.12;margin:.2em 0 .5em;font-weight:650;letter-spacing:-.015em}h3{margin:.2em 0;font-size:20px}p{color:var(--mute)}
+.eb{color:var(--amber);letter-spacing:.16em;font-size:12px;font-weight:600;margin:0}.sub{max-width:600px;margin:0 0 30px}.note{font-size:13px;margin-top:16px}
+b{color:var(--amber);font-weight:650}
+/* kinetic type: words blur and slide into focus */
+.js .kin .k{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.45em);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.js .kin.on .k{opacity:1;filter:none;transform:none}
+.js .lede .k{transition-delay:calc(.8s + var(--i)*22ms);transition-duration:.7s}
+.lede{font-size:clamp(20px,2.3vw,27px);line-height:1.55;color:var(--ink);max-width:800px;margin:0;font-weight:500}.lede b{font-weight:700}
+/* liquid glass with a cursor-tracking specular highlight */
+.glass{position:relative;--mx:50%;--my:50%;--t1:#ffffff12;--t2:#ffffff05;border:1px solid #ffffff1c;border-radius:22px;
+ background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,214,140,calc(var(--sl)*.2)),transparent 70%),linear-gradient(145deg,var(--t1),var(--t2));
+ backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 #ffffff24,0 14px 50px #0007;transition:--sl .4s ease,border-color .3s}
+.glass:hover{--sl:1}
+.glass:after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+ background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,206,120,calc(var(--sl)*.95)),transparent 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* hero */
+.hero{overflow:hidden}.hbg{position:absolute;inset:-80px -20px 0;background-size:cover;opacity:.4;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%);will-change:transform}
+.hero .w{position:relative;padding-top:110px;padding-bottom:90px}
+.cta-row{margin:36px 0 0}.btn{display:inline-block;background:var(--amber);color:#14110e;padding:13px 28px;border-radius:999px;font-weight:650;text-decoration:none;margin:0 12px 10px 0;transition:transform .25s var(--ease),box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px #f0a8304d}.btn.ghost{background:#ffffff0d;color:var(--ink);border:1px solid #ffffff30}
+.scroll-cue{display:flex;align-items:center;gap:12px;margin-top:40px;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--amber),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* data thread */
+.thread{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.t-base{fill:none;stroke:#ffffff12;stroke-width:2}.t-live{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px #f0a830)}
+.t-head{fill:#ffe2a8;filter:drop-shadow(0 0 8px #f0a830)}.t-halo{fill:#f0a83030;animation:halo 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes halo{50%{transform:scale(1.6);opacity:.3}}
+.t-dots circle{fill:#1a1510;stroke:#ffffff30;stroke-width:2;transition:all .5s}.t-dots circle.lit{fill:var(--amber);stroke:var(--amber);filter:drop-shadow(0 0 8px #f0a830)}
+/* before / after showcase */
+.show{padding:22px 24px 18px;--sl:0}.show-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{font:inherit;font-size:15px;color:var(--ink);cursor:pointer;padding:8px 18px;border-radius:999px;border:1px solid #ffffff24;background:#ffffff08;transition:all .25s}.tab:hover{border-color:#f0a83088}.tab[aria-pressed=true]{background:var(--amber);color:#14110e;border-color:var(--amber);font-weight:650}
+.switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#0005;border:1px solid #ffffff1c}.switch button{position:relative;z-index:1;font:inherit;font-size:15px;font-weight:600;color:var(--mute);background:none;border:0;padding:8px 22px;cursor:pointer;transition:color .3s}.switch button[aria-pressed=true]{color:#14110e}
+.switch i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--amber);transition:transform .45s var(--ease)}.switch[data-m=after] i{transform:translateX(100%)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:60px;align-items:center;padding:10px 0}.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col h4{margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.chip{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid #ffffff1a;background:#0004;position:relative;z-index:1;transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.chip code{display:block;font:13px/1.3 ui-monospace,Consolas,monospace;color:#e2bd84}.chip span{font-size:13px;color:var(--mute)}
+.chip:hover,.chip:focus-visible,.chip.hl{border-color:var(--amber);background:#f0a8301c;transform:translateX(5px);outline:none}
+.node{position:relative;z-index:1;padding:26px 22px;text-align:center;border-radius:24px;border:1px solid #ffffff1c;background:#0005;transition:all .6s var(--ease)}.node .q{font-size:46px;line-height:1;color:var(--bad);font-weight:700}.node b{display:block;font-size:20px;margin:6px 0 4px;color:var(--ink)}.node small{display:block;color:var(--mute);font-size:14px;line-height:1.5}.node .own{margin-top:8px;font-size:12px;color:var(--amber)}
+.stage[data-mode=after] .node{border-color:var(--amber);background:linear-gradient(145deg,#f0a83030,#f0a8300d);box-shadow:0 0 60px #f0a83033}.stage[data-mode=after] .node .q{color:var(--amber)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;margin:0 0 10px;border-radius:14px;background:#0004;border:1px solid #ffffff14;font-size:15px;position:relative;z-index:1}.row b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--bad);transition:color .4s}.stage[data-mode=after] .row b{color:var(--amber)}.row.flip b{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.tip{margin:14px 0 0;min-height:1.7em;font-size:15px;text-align:center;color:var(--mute)}
+.wire{fill:none;stroke-width:2;stroke-linecap:round;transition:opacity .3s,stroke-width .3s}.wire.bad{stroke:var(--bad);stroke-dasharray:5 6;opacity:.55;animation:fade .6s both}.wire.good{stroke:var(--amber);stroke-dasharray:var(--L,1);stroke-dashoffset:var(--L,1);animation:draw .9s var(--ease) forwards;filter:drop-shadow(0 0 4px #f0a830)}
+.wire.flow{stroke:#fff3d6;stroke-width:2.5;stroke-dasharray:2 16;stroke-dashoffset:0;opacity:.9;animation:flow 1s linear infinite;filter:none}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{from{opacity:0}}@keyframes flow{to{stroke-dashoffset:-18}}
+.stage.hl-on .wire:not(.hl){opacity:.1}.wire.hl{stroke-width:3.2;opacity:1!important}
+/* pinned story */
+.story{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;margin-top:20px}
+.pin{position:sticky;top:18vh;align-self:start;height:58vh}.pin-item{position:absolute;left:0;top:0;opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px);transition:all .7s var(--ease)}.pin-item.on{opacity:1;transform:none;filter:none}
+.big{font-size:clamp(120px,17vw,210px);line-height:.9;font-weight:700;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--amber);filter:drop-shadow(0 0 24px #f0a83055)}.pin h3{font-size:clamp(22px,2.6vw,32px);margin-top:14px;max-width:420px}
+.beat{min-height:64vh;display:flex;align-items:center}.beat:last-child{min-height:44vh}.beat .glass{padding:30px;opacity:.3;transform:scale(.96);transition:opacity .6s,transform .6s var(--ease)}.beat.on .glass{opacity:1;transform:none}.beat h3{font-size:22px}.beat p{margin:.5em 0 0}.num{color:var(--amber);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px;perspective:1000px}.card{display:block;height:100%;padding:28px;color:inherit;text-decoration:none;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,--sl .4s}.card p{margin:.5em 0 0;font-size:16px}
+.cta .band{padding:70px 24px;text-align:center;--t1:#f0a83032;--t2:#f0a8300b;border-color:#f0a83055;box-shadow:0 0 90px #f0a83022}.cta .band p:not(.eb){margin:0 auto 14px;max-width:520px}.cta .w{padding-bottom:110px}.cta .kin{margin-bottom:.4em}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease var(--d,0s),transform .9s var(--ease) var(--d,0s)}.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .kin .k,.js .pin-item.on{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.stage{grid-template-columns:1fr;gap:18px}.wires{display:none}.story{grid-template-columns:1fr;gap:0}.pin{display:none}.beat{min-height:auto;margin-bottom:18px}.beat .glass{opacity:1;transform:none}.cards{grid-template-columns:1fr}.show{padding:16px}.w{padding:56px 22px}.hero .w{padding-top:80px}}
+
+/* top navigation (V1 <-> V2) */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:40;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#100d0acc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+.tn-brand{font-weight:700;letter-spacing:-.02em}.tn-brand i{font-style:normal;color:var(--amber)}.tn-links{display:flex;gap:8px}
+.tn-links a{color:var(--mute);text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:all .25s}.tn-links a:hover{color:var(--ink);border-color:#ffffff24}.tn-links a.cur{background:#ffffff12;color:var(--ink)}
+.tn-links a.v2:after{content:"NEW";font-size:9px;letter-spacing:.1em;margin-left:8px;color:#34e0a8;font-weight:700}
+.hero .w{padding-top:130px}
+@media(max-width:600px){.topnav{padding:0 14px}.tn-brand{display:none}}
+</style>
+<nav class="topnav" aria-label="Main"><span class="tn-brand">Whirld<i>data</i></span><span class="tn-links"><a href="cloud-engineering-v1.html">Cloud V1</a><a href="cloud-engineering-v2.html">Cloud V2</a><a class="cur" href="index.html" aria-current="page">Semantic Modeling · V1</a><a class="v2" href="semantic-ontology-v2.html">Semantic V2</a></span></nav>
+<div class="orb o1"></div><div class="orb o2"></div><div class="cursor" aria-hidden="true"></div>
+<main id="main"><svg class="thread" aria-hidden="true"><path class="t-base"/><path class="t-live"/><g class="t-dots"></g><circle class="t-halo" r="14"/><circle class="t-head" r="5"/></svg>
+
+<section class="hero" data-sec><div class="hbg" style="background-image:url('../images/v1-semantic-glass-nodes.jpg');background-position:60% 50%"></div>
+ <div class="w"><p class="eb" data-node>SEMANTIC MODELING AND ONTOLOGY</p>
+ <h1 class="kin in-load" style=""><span class="k" style="--i:0">Your</span> <span class="k" style="--i:1">AI</span> <span class="k" style="--i:2">gives</span> <span class="k" style="--i:3">different</span> <span class="k" style="--i:4">answers</span><br><span class="k" style="--i:5">because</span> <span class="k" style="--i:6">your</span> <span class="k" style="--i:7">teams</span> <span class="k" style="--i:8">use</span> <span class="k" style="--i:9">different</span> <span class="k" style="--i:10">definitions.</span></h1>
+ <p class="kin lede in-load" style=""><span class="k" style="--i:0">Semantic</span> <span class="k" style="--i:1">modeling</span> <span class="k" style="--i:2">means</span> <span class="k" style="--i:3">writing</span> <span class="k" style="--i:4">down,</span> <span class="k" style="--i:5"><b>once</b>,</span> <span class="k" style="--i:6">what</span> <span class="k" style="--i:7">your</span> <span class="k" style="--i:8">business</span> <span class="k" style="--i:9">words</span> <span class="k" style="--i:10">actually</span> <span class="k" style="--i:11">mean:</span> <span class="k" style="--i:12">what</span> <span class="k" style="--i:13">counts</span> <span class="k" style="--i:14">as</span> <span class="k" style="--i:15">a</span> <span class="k" style="--i:16">&quot;customer&quot;,</span> <span class="k" style="--i:17">how</span> <span class="k" style="--i:18">&quot;revenue&quot;</span> <span class="k" style="--i:19">is</span> <span class="k" style="--i:20">worked</span> <span class="k" style="--i:21">out,</span> <span class="k" style="--i:22">and</span> <span class="k" style="--i:23">how</span> <span class="k" style="--i:24">orders,</span> <span class="k" style="--i:25">products</span> <span class="k" style="--i:26">and</span> <span class="k" style="--i:27">contracts</span> <span class="k" style="--i:28">connect.</span> <span class="k" style="--i:29">Every</span> <span class="k" style="--i:30">report,</span> <span class="k" style="--i:31">spreadsheet</span> <span class="k" style="--i:32">and</span> <span class="k" style="--i:33">AI</span> <span class="k" style="--i:34">tool</span> <span class="k" style="--i:35">then</span> <span class="k" style="--i:36">reads</span> <span class="k" style="--i:37">from</span> <span class="k" style="--i:38"><b>one</b></span> <span class="k" style="--i:39"><b>shared</b></span> <span class="k" style="--i:40"><b>description</b>.</span> <span class="k" style="--i:41">Without</span> <span class="k" style="--i:42">it,</span> <span class="k" style="--i:43">each</span> <span class="k" style="--i:44">team</span> <span class="k" style="--i:45">keeps</span> <span class="k" style="--i:46">its</span> <span class="k" style="--i:47">own</span> <span class="k" style="--i:48">version,</span> <span class="k" style="--i:49">and</span> <span class="k" style="--i:50">AI</span> <span class="k" style="--i:51">fills</span> <span class="k" style="--i:52">the</span> <span class="k" style="--i:53">gaps</span> <span class="k" style="--i:54">with</span> <span class="k" style="--i:55">guesses.</span></p>
+ <p class="cta-row"><a class="btn" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a Semantic Audit</a><a class="btn ghost" href="#problem">See it in action</a></p>
+ <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll</span></div></div></section>
+
+<section id="problem" data-sec><div class="w wide"><p class="eb rv" data-node>WHY IT MATTERS</p><h2 class="kin " style=""><span class="k" style="--i:0">Watch</span> <span class="k" style="--i:1">scattered</span> <span class="k" style="--i:2">data</span><br><span class="k" style="--i:3">become</span> <span class="k" style="--i:4">one</span> <span class="k" style="--i:5">answer</span></h2>
+ <p class="sub rv" style="--d:.1s">Pick a business term and switch between before and after. Hover any source to follow its path.</p>
+ <div class="show glass rv" style="--d:.15s">
+  <div class="show-top"><div class="tabs" id="tabs"><button class="tab" data-t="0" aria-pressed="true">Active Customer</button><button class="tab" data-t="1" aria-pressed="false">Net Revenue</button><button class="tab" data-t="2" aria-pressed="false">Delayed Shipment</button></div>
+   <div class="switch" id="switch" role="group" aria-label="Before or after"><button data-m="before" aria-pressed="true">Before</button><button data-m="after" aria-pressed="false">After</button><i></i></div></div>
+  <div class="stage" id="stage" data-mode="before"><svg class="wires" aria-hidden="true"></svg>
+   <div class="col"><h4 id="h-src">Raw data, as teams use it today</h4><div id="src"></div></div>
+   <div class="col mid"><div class="node" id="node"></div></div>
+   <div class="col"><h4>What people and AI are told</h4><div id="out"></div></div></div>
+  <p class="tip" id="tip" aria-live="polite"></p></div>
+ <p class="note rv">Illustrative examples, to show the pattern. Real definitions come from your own teams.</p></div></section>
+
+<section id="how" data-sec><div class="w wide"><p class="eb rv" data-node>HOW WE WORK</p><h2 class="kin " style=""><span class="k" style="--i:0">Four</span> <span class="k" style="--i:1">steps,</span> <span class="k" style="--i:2">from</span><br><span class="k" style="--i:3">arguments</span> <span class="k" style="--i:4">to</span> <span class="k" style="--i:5">agreement</span></h2>
+ <div class="story"><div class="pin" aria-hidden="true"><div class="pin-item on"><div class="big">01</div><h3>Audit &amp; Term Discovery</h3></div><div class="pin-item"><div class="big">02</div><h3>Entity &amp; Relationship Mapping</h3></div><div class="pin-item"><div class="big">03</div><h3>Knowledge Graph / Semantic Layer Build</h3></div><div class="pin-item"><div class="big">04</div><h3>AI &amp; BI Integration</h3></div></div>
+  <div class="beats"><div class="beat on"><div class="glass"><span class="num">Step 1</span><h3>Audit &amp; Term Discovery</h3><p>We talk to the people who use your terms and collect the definitions already in use across documents, spreadsheets and code.</p></div></div><div class="beat"><div class="glass"><span class="num">Step 2</span><h3>Entity &amp; Relationship Mapping</h3><p>We agree one meaning per term, name any genuine variants, and map how customers, orders, assets and policies connect.</p></div></div><div class="beat"><div class="glass"><span class="num">Step 3</span><h3>Knowledge Graph / Semantic Layer Build</h3><p>We write the terms, links and rules into one governed model that software can read.</p></div></div><div class="beat"><div class="glass"><span class="num">Step 4</span><h3>AI &amp; BI Integration</h3><p>We connect the model to your reports, search and AI, so every answer uses the same meaning.</p></div></div></div></div></div></section>
+
+<section data-sec><div class="w wide"><p class="eb rv" data-node>IN PRACTICE</p><h2 class="kin " style=""><span class="k" style="--i:0">Where</span> <span class="k" style="--i:1">this</span> <span class="k" style="--i:2">has</span> <span class="k" style="--i:3">worked</span></h2>
+ <div class="cards"><div class="rv" style="--d:0s"><a class="card glass tilt" href="#"><span class="eb">SEMANTIC MODELING</span><h3>Turning a trading philosophy into data</h3><p>Non-technical traders had a philosophy for WTI oil futures. We turned their rules into a model that could be tested against data.</p></a></div><div class="rv" style="--d:0.15s"><a class="card glass tilt" href="#"><span class="eb">DATA STREAMLINING</span><h3>From a data warehouse to real-time order prioritisation</h3><p>A CO2 supplier asked for a data warehouse. The real need was logistics optimisation, solved with a self-learning model.</p></a></div></div></div></section>
+
+<section class="cta" data-sec><div class="w"><div class="band glass rv"><p class="eb" data-node>THE NEXT STEP</p><h2 class="kin c" style=""><span class="k" style="--i:0">Talk</span> <span class="k" style="--i:1">to</span> <span class="k" style="--i:2">the</span> <span class="k" style="--i:3">people</span> <span class="k" style="--i:4">who</span> <span class="k" style="--i:5">would</span> <span class="k" style="--i:6">do</span> <span class="k" style="--i:7">the</span> <span class="k" style="--i:8">work.</span></h2><p>We start with the terms behind one report or decision your teams argue about.</p><a class="btn" href="https://calendly.com/ara-whirldatascience/the-data-architecture-strategy-audit">Book a Semantic Audit</a></div></div></section>
+</main>
+<script>window.T=[{"name":"Active Customer","owner":"Owner: Head of Customer Success","meaning":"A customer with a paid invoice in the last 90 days and no cancelled contract.","sources":[["crm.accounts","status = \"A\"","Sales counts any account flagged active."],["billing.invoices","paid_at","Finance counts anyone who paid recently."],["support.tickets","opened_at","Support counts anyone who got in touch this year."],["sales_dash","active_flag","The dashboard keeps its own copy of the flag."]],"before":[["Sales dashboard","12,400"],["Finance report","9,150"],["AI assistant","10,800"]],"after":"9,150"},{"name":"Net Revenue","owner":"Owner: Finance Controller","meaning":"Invoiced amount minus discounts, credit notes and refunds, in the period it was earned.","sources":[["erp.gl_lines","amount","The ledger books revenue when it is invoiced."],["sales.orders","gross - discount","Sales reports revenue when the order is signed."],["finance.refunds","amount","Refunds are subtracted in some reports, not others."],["board_pack","revenue_adj","The board pack uses a manually adjusted figure."]],"before":[["Sales dashboard","$4.2M"],["Finance report","$3.8M"],["AI assistant","$4.0M"]],"after":"$3.8M"},{"name":"Delayed Shipment","owner":"Owner: Logistics Manager","meaning":"Delivered more than 1 working day after the promised date, holidays excluded.","sources":[["wms.shipments","promised_at","The warehouse measures against the promised date."],["tms.legs","eta","The carrier measures against its own estimate."],["ops.holidays","date","Only some reports skip holidays."],["cs.complaints","late_flag","Customer service counts what customers complain about."]],"before":[["Sales dashboard","214"],["Finance report","167"],["AI assistant","190"]],"after":"167"}];</script><script>(function () {
+  var R = document.documentElement; R.classList.add('js');
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
+  var ALL = location.hash.indexOf('#all')===0;
+
+  /* ---------- reveals ---------- */
+  var revs = $$('.rv,.kin:not(.in-load)');
+  $$('.in-load').forEach(function (n) { requestAnimationFrame(function () { setTimeout(function () { n.classList.add('on'); }, 80); }); });
+  if (ALL) { revs.concat($$('.in-load')).forEach(function (n) { n.classList.add('on'); }); }
+  try {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }); }, { threshold: .2, rootMargin: '0px 0px -6% 0px' });
+    revs.forEach(function (n) { io.observe(n); });
+  } catch (_) { revs.forEach(function (n) { n.classList.add('on'); }); }
+
+  /* ---------- liquid glass: cursor-tracking highlight + card tilt + ambient glow ---------- */
+  var cur = $('.cursor'), cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, px = 0, py = 0;
+  if (fine) {
+    addEventListener('pointermove', function (ev) {
+      tx = ev.clientX; ty = ev.clientY; px = ev.clientX / innerWidth - .5; py = ev.clientY / innerHeight - .5; cur.classList.add('on');
+      var g = ev.target.closest && ev.target.closest('.glass');
+      if (g) {
+        var r = g.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+        g.style.setProperty('--mx', x + 'px'); g.style.setProperty('--my', y + 'px');
+        if (g.classList.contains('tilt')) { g.style.setProperty('--ry', ((x / r.width - .5) * 8).toFixed(2) + 'deg'); g.style.setProperty('--rx', ((.5 - y / r.height) * 6).toFixed(2) + 'deg'); }
+      }
+    }, { passive: true });
+    $$('.tilt').forEach(function (c) { c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }); });
+  }
+
+  /* ---------- data thread: an SVG path that draws itself down the page ---------- */
+  var main = $('#main'), svg = $('.thread'), pBase = $('.t-base'), pLive = $('.t-live'), dotsG = $('.t-dots'), head = $('.t-head'), halo = $('.t-halo');
+  var len = 0, samples = [], dots = [];
+  function buildThread() {
+    var mr = main.getBoundingClientRect(), W = mr.width, H = main.scrollHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
+    var gx = Math.max(14, (W - 880) / 4), L = gx, Rr = W - gx;
+    var secs = $$('[data-sec]'), pts = [], d = '', dotY = [];
+    secs.forEach(function (s, i) {
+      var n = $('[data-node]', s), sr = s.getBoundingClientRect(), nr = n.getBoundingClientRect();
+      var x = i % 2 ? Rr : L, y0 = (i === 0 ? nr.top + nr.height / 2 : nr.top + nr.height / 2) - mr.top, y1 = sr.bottom - mr.top - (i === secs.length - 1 ? 0 : 40);
+      if (i === secs.length - 1) { y1 = nr.top + nr.height / 2 - mr.top + 12; }
+      if (i === 0) { d += 'M' + x + ' ' + y0; } else {
+        var py0 = pts[pts.length - 1].y, mid = (py0 + y0) / 2; d += ' C' + pts[pts.length - 1].x + ' ' + mid + ' ' + x + ' ' + mid + ' ' + x + ' ' + y0;
+      }
+      d += ' L' + x + ' ' + y1; pts.push({ x: x, y: y1 }); dotY.push({ x: x, y: y0 });
+    });
+    pBase.setAttribute('d', d); pLive.setAttribute('d', d);
+    len = pLive.getTotalLength(); pLive.style.strokeDasharray = len;
+    samples = []; var N = 400; for (var i = 0; i <= N; i++) { var l = len * i / N, p = pLive.getPointAtLength(l); samples.push({ l: l, x: p.x, y: p.y }); }
+    dotsG.innerHTML = ''; dots = dotY.map(function (p) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 7); dotsG.appendChild(c); return { el: c, y: p.y }; });
+    update();
+  }
+  function lenAt(y) {
+    if (!samples.length) return 0; if (y <= samples[0].y) return 0; if (y >= samples[samples.length - 1].y) return len;
+    var lo = 0, hi = samples.length - 1; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (samples[m].y < y) lo = m; else hi = m; }
+    var a = samples[lo], b = samples[hi], t = (y - a.y) / ((b.y - a.y) || 1); return a.l + (b.l - a.l) * t;
+  }
+
+  /* ---------- scroll frame: parallax depth, thread progress ---------- */
+  var o1 = $('.o1'), o2 = $('.o2'), hb = $('.hbg'), h1 = $('h1'), tick = false;
+  function update() {
+    var y = scrollY, mt = main.getBoundingClientRect().top + y, headY = ALL ? 1e9 : y + innerHeight * .6 - mt;
+    var l = lenAt(headY); pLive.style.strokeDashoffset = len - l;
+    if (samples.length) { var p = pLive.getPointAtLength(Math.max(.01, l)); head.setAttribute('cx', p.x); head.setAttribute('cy', p.y); halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y); }
+    dots.forEach(function (d) { d.el.classList.toggle('lit', headY >= d.y); });
+    if (!reduce) {
+      hb.style.transform = 'translate3d(' + (px * -26) + 'px,' + (y * .28 + py * -14) + 'px,0) scale(1.06)';
+      o1.style.transform = 'translate3d(' + (px * 40) + 'px,' + (y * -.12) + 'px,0)'; o2.style.transform = 'translate3d(' + (px * -30) + 'px,' + (y * -.22) + 'px,0)';
+      if (y < innerHeight) { h1.style.transform = 'translate3d(0,' + (y * -.08) + 'px,0)'; }
+    }
+  }
+  function loop() {
+    cx += (tx - cx) * .12; cy += (ty - cy) * .12; if (fine && !reduce) { cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; }
+    if (Math.abs(px) > 0 && !reduce) { update(); } requestAnimationFrame(loop);
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; update(); }); } }, { passive: true });
+  addEventListener('resize', buildThread); if (window.ResizeObserver) new ResizeObserver(buildThread).observe(main);
+  addEventListener('load', buildThread); buildThread(); loop();
+
+  /* ---------- pinned story: left panel follows the beat in view ---------- */
+  var beats = $$('.beat'), pins = $$('.pin-item');
+  function setStep(i) { beats.forEach(function (b, j) { b.classList.toggle('on', j === i); }); pins.forEach(function (p, j) { p.classList.toggle('on', j === i); }); }
+  try {
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) setStep(beats.indexOf(x.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    beats.forEach(function (b) { sio.observe(b); });
+  } catch (_) { }
+
+  /* ---------- before / after showcase ---------- */
+  var T = window.T, stage = $('#stage'), svgW = $('.wires'), srcEl = $('#src'), outEl = $('#out'), node = $('#node'), tip = $('#tip'), hSrc = $('#h-src'), sw = $('#switch');
+  var ti = 0, mode = 'before', touched = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function defaultTip() { tip.textContent = mode === 'before' ? 'Hover a source to see how each team reads it.' : 'Hover a source to follow it into the one verified meaning.'; }
+  function render(flip) {
+    var t = T[ti]; stage.dataset.mode = mode; sw.dataset.m = mode;
+    $$('#switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === mode); });
+    $$('#tabs .tab').forEach(function (b, i) { b.setAttribute('aria-pressed', i === ti); });
+    hSrc.textContent = mode === 'before' ? 'Raw data, as teams use it today' : 'The same data, now mapped';
+    srcEl.innerHTML = t.sources.map(function (s, i) { return '<button class="chip" data-i="' + i + '"><code>' + esc(s[0]) + '</code><span>' + esc(s[1]) + '</span></button>'; }).join('');
+    node.innerHTML = mode === 'before'
+      ? '<div class="q">?</div><b>' + esc(t.name) + '</b><small>No agreed meaning. Every team has its own.</small>'
+      : '<div class="q">✓</div><b>' + esc(t.name) + '</b><small>' + esc(t.meaning) + '</small><div class="own">' + esc(t.owner) + '</div>';
+    outEl.innerHTML = t.before.map(function (o, i) {
+      var v = mode === 'before' ? o[1] : t.after, lbl = o[0] + (mode === 'before' && i === 2 ? ' (a guess)' : '');
+      return '<div class="row' + (flip ? ' flip' : '') + '"><span>' + esc(lbl) + '</span><b>' + esc(v) + '</b></div>';
+    }).join('');
+    defaultTip(); requestAnimationFrame(draw);
+  }
+  function rel(el) { var a = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { l: a.left - b.left, r: a.right - b.left, y: a.top - b.top + a.height / 2 }; }
+  function curve(x1, y1, x2, y2) { var m = x1 + (x2 - x1) * .5; return 'M' + x1 + ' ' + y1 + ' C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2; }
+  function draw() {
+    var sr = stage.getBoundingClientRect(); if (getComputedStyle(svgW).display === 'none') return;
+    svgW.setAttribute('viewBox', '0 0 ' + sr.width + ' ' + sr.height);
+    var chips = $$('.chip', srcEl), rows = $$('.row', outEl), n = rel(node), h = '', k = 0;
+    chips.forEach(function (c, i) {
+      var a = rel(c);
+      if (mode === 'before') {
+        [i % 3, (i + 1) % 3].forEach(function (j, q) { var o = rel(rows[j]); h += '<path class="wire bad" data-i="' + i + '" style="animation-delay:' + (i * .08 + q * .05) + 's" d="' + curve(a.r, a.y, o.l, o.y) + '"/>'; });
+      } else {
+        var ty = n.y + (i - (chips.length - 1) / 2) * 12;
+        h += '<path class="wire good" data-i="' + i + '" style="animation-delay:' + (i * .1) + 's" d="' + curve(a.r, a.y, n.l, ty) + '"/>';
+        h += '<path class="wire flow" data-i="' + i + '" style="animation-delay:' + (1 + i * .1) + 's" d="' + curve(a.r, a.y, n.l, ty) + '"/>';
+      }
+    });
+    if (mode === 'after') rows.forEach(function (r, j) {
+      var o = rel(r), ty = n.y + (j - 1) * 12, dd = curve(n.r, ty, o.l, o.y);
+      h += '<path class="wire good o" data-i="*" style="animation-delay:' + (.5 + j * .1) + 's" d="' + dd + '"/><path class="wire flow o" data-i="*" style="animation-delay:' + (1.2 + j * .1) + 's" d="' + dd + '"/>';
+    });
+    svgW.innerHTML = h;
+    $('.wire.good', svgW).forEach(function (w) { w.style.setProperty('--L', w.getTotalLength()); });
+  }
+  function hl(i) {
+    var on = i !== null; stage.classList.toggle('hl-on', on);
+    $$('.chip', srcEl).forEach(function (c) { c.classList.toggle('hl', on && +c.dataset.i === i); });
+    $$('.wire', svgW).forEach(function (w) { w.classList.toggle('hl', on && (w.dataset.i == i || w.dataset.i === '*')); });
+    if (on) { var s = T[ti].sources[i]; tip.textContent = mode === 'before' ? s[0] + ': ' + s[2] : s[0] + ' now feeds the one definition of "' + T[ti].name + '".'; } else defaultTip();
+  }
+  srcEl.addEventListener('pointerover', function (ev) { var c = ev.target.closest('.chip'); if (c) hl(+c.dataset.i); });
+  srcEl.addEventListener('pointerleave', function () { hl(null); });
+  srcEl.addEventListener('focusin', function (ev) { var c = ev.target.closest('.chip'); if (c) hl(+c.dataset.i); });
+  srcEl.addEventListener('focusout', function () { hl(null); });
+  srcEl.addEventListener('click', function (ev) { var c = ev.target.closest('.chip'); if (c) { touched = true; mode = 'after'; render(true); hl(+c.dataset.i); } });
+  $('#tabs').addEventListener('click', function (ev) { var b = ev.target.closest('.tab'); if (b) { touched = true; ti = +b.dataset.t; render(true); } });
+  sw.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { touched = true; mode = b.dataset.m; render(true); } });
+  addEventListener('resize', draw);
+  render(false);
+  if (location.hash === '#all') { mode = 'after'; render(false); }
+  try {
+    var auto = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !touched) { auto.disconnect(); setTimeout(function () { if (!touched) { mode = 'after'; render(true); } }, 2400); }
+    }, { threshold: .7 });
+    auto.observe($('.show'));
+  } catch (_) { }
+})();
+</script>

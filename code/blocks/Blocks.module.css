@@ -1,0 +1,1083 @@
+/* Hero */
+.hero {
+  padding-top: clamp(48px, 7vw, 96px);
+}
+
+.heroInner {
+  display: grid;
+  gap: 32px;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.heroInner h1 {
+  max-width: 20ch;
+}
+
+.heroAside {
+  display: grid;
+  gap: 28px;
+  max-width: 640px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.heroImage {
+  position: relative;
+  height: clamp(280px, 40vw, 560px);
+  overflow: hidden;
+  background: var(--bg-darker);
+}
+
+.heroImage img {
+  object-fit: cover;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.7), rgba(16, 16, 18, 0.1) 70%, rgba(250, 191, 104, 0.12));
+}
+
+/* Hero with the photo behind the text (imageLayout: "background") */
+.heroBg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(560px, 82vh, 860px);
+  padding-top: clamp(64px, 9vw, 128px);
+  background: var(--bg-darker);
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Photo kept in its true colours and sharpened with contrast, not tinted or blurred. */
+.heroBackdrop img {
+  object-fit: cover;
+  object-position: 60% 50%;
+  filter: contrast(1.15) saturate(1.12) brightness(1.12);
+}
+
+/* Only a light scrim on the text side so the network stays crisp elsewhere. */
+.heroBackdropShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.62) 0%, rgba(16, 16, 18, 0.3) 50%, rgba(16, 16, 18, 0) 75%);
+}
+
+/* For bright photos: darken the picture and use a stronger scrim behind the text. */
+.heroDim img {
+  filter: contrast(1.05) saturate(1.05) brightness(0.55);
+}
+
+.heroDim .heroBackdropShade {
+  background: linear-gradient(90deg, rgba(16, 16, 18, 0.78) 0%, rgba(16, 16, 18, 0.5) 55%, rgba(16, 16, 18, 0.12) 100%);
+}
+
+.heroBg h1,
+.heroBg .lead {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Client strip */
+.logos {
+  padding-block: 32px;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+}
+
+.logosHeading {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--muted2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Full-width ticker with soft fade-out edges. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+/* Gentle pause: the ticker stops while the cursor rests on it. */
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logoList {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--peach);
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Padding (not gap) on each item keeps the loop seam exactly one item wide. */
+.logoList li {
+  display: flex;
+  align-items: center;
+  padding-inline: 20px;
+}
+
+.logoList li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 40px;
+  border-radius: 50%;
+  background: var(--hl);
+  opacity: 0.6;
+}
+
+/* Reduced motion: no ticker, show one static wrapped list. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marqueeTrack {
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .marqueeTrack .logoList {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .marqueeTrack .logoList:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Shared layouts */
+.alt {
+  background: var(--bg-deep);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.intro {
+  margin-top: 20px;
+}
+
+/* Symptoms */
+.symptoms {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.symptoms li {
+  padding: 20px 0 20px 32px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  font-size: 18px;
+}
+
+.symptoms li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 31px;
+  width: 12px;
+  height: 2px;
+  background: var(--hl);
+}
+
+/* Picture under a section heading (symptoms block) */
+.sideFigure {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 28px 0 0;
+}
+
+/* The picture takes whatever height is left in the left column, so its bottom edge
+   lines up with the bottom divider of the list on the right. */
+@media (min-width: 761px) {
+  .splitFill {
+    align-items: stretch;
+  }
+
+  .splitMain {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Smaller, tighter heading so it stays on two lines at laptop widths. */
+  .splitFill .splitMain h2 {
+    font-size: clamp(28px, 3.2vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .splitFill .splitMain .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .splitFill .sideImage {
+    flex: 1;
+    aspect-ratio: auto; /* height comes from the column, not from a ratio */
+    min-height: 150px;
+  }
+
+  /* If the left column turns out taller, the right column stretches to match:
+     the list spreads its rows evenly and the link drops to the bottom. */
+  .splitFill > div:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .splitFill .symptoms {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .splitFill .symptoms li {
+    flex: 1;
+  }
+
+  .splitFill .blockLink {
+    align-self: flex-start;
+  }
+}
+
+.sideImage {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  background: var(--bg-darker);
+}
+
+.sideImage img {
+  object-fit: cover;
+  object-position: 30% 50%; /* keep the dashboard monitor in frame */
+}
+
+/* Caption sits inside the picture as a small glass chip, so it adds no height below. */
+.sideImage figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(16, 16, 18, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Steps header with a diagram beside the heading */
+.stepsHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.stepsDiagram {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+
+@media (max-width: 760px) {
+  .stepsHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.steps li p {
+  color: var(--muted);
+  flex: 1;
+}
+
+.steps li a {
+  align-self: flex-start;
+}
+
+.stepNum {
+  color: var(--hl);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s;
+}
+
+a.card:hover {
+  border-color: var(--hl);
+  transform: translateY(-3px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .proof {
+    background: var(--glass-bg-solid);
+  }
+}
+
+.card p {
+  color: var(--muted);
+}
+
+/* Landscape thumbnail that runs to the card's edges, above the tag. */
+.cardImage {
+  position: relative;
+  margin: -28px -28px 6px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  background: var(--bg-darker);
+}
+
+.cardImage img {
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+a.card:hover .cardImage img {
+  transform: scale(1.04);
+}
+
+.cardTag {
+  color: var(--hl);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.cardMore {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: var(--hl);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* With a thumbnail, the "+" sits on the picture as a small glass chip. */
+.card:has(.cardImage) .cardMore {
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(16, 16, 18, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Proof */
+.proof {
+  display: grid;
+  gap: 12px;
+  padding: clamp(28px, 4vw, 56px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.proof[data-placeholder] {
+  border: 2px dashed var(--amber-deep);
+}
+
+.metric {
+  color: var(--hl);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.proofLabel {
+  max-width: 50ch;
+  font-size: 18px;
+}
+
+.quote {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Engagement */
+.engagement {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 40px 0 0;
+}
+
+.engagement div {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.engagement dt {
+  color: var(--muted2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.engagement dd {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+/* FAQ */
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  padding: 20px 32px 20px 0;
+  position: relative;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  color: var(--hl);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  padding-bottom: 20px;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+/* CTA band */
+.ctaBand {
+  background: radial-gradient(circle at 100% 50%, var(--amber-deep), var(--cream));
+  color: var(--night);
+}
+
+.ctaBand :global(.eyebrow) {
+  color: var(--night);
+}
+
+.ctaBand h2 {
+  margin-bottom: 32px;
+  max-width: 18ch;
+}
+
+.ctaBand :global(.button) {
+  background: var(--night);
+  color: var(--cream);
+}
+
+.ctaBand :global(.button):hover {
+  background: var(--bg);
+}
+
+/* CTA band with an illustration beside the text */
+.ctaSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+.ctaSplit h2 {
+  max-width: 18ch;
+}
+
+/* The artwork has empty margin around it, so it is scaled up and the spare space trimmed. */
+.ctaImage {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin: -8% -6%;
+}
+
+@media (max-width: 760px) {
+  .ctaSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctaImage {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input:not([type="checkbox"]),
+.form textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible {
+  border-color: var(--hl);
+  outline-offset: 0;
+}
+
+.form button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500 !important;
+}
+
+.consent input {
+  margin-top: 5px;
+  accent-color: var(--hl);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formError {
+  color: #ffb4a8;
+}
+
+.formSuccess {
+  padding: 24px;
+  background: var(--surface);
+  border-left: 3px solid var(--hl);
+  font-size: 18px;
+}
+
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Skeleton outline (draft pages only) */
+.outline {
+  padding: 28px 32px;
+  border: 2px dashed var(--amber-deep);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.outlineLabel {
+  margin-bottom: 12px;
+  color: var(--amber-deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.outline ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+/* Card headings sit in narrow columns: keep them smaller than section headings. */
+.card h3 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  padding-right: 24px;
+}
+
+@media (min-width: 761px) {
+  .cols2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cols3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cols4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cols2,
+  .cols3,
+  .cols4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.blockLink {
+  margin-top: 32px;
+}
+
+/* Case-study story: label column + points, one row per section */
+.story {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.storyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 24px 48px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.storyLabel {
+  color: var(--hl);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.storyRow ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .storyRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Long-form prose (legal pages and similar) */
+.prose {
+  max-width: calc(72ch + 2 * var(--gutter));
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.prose h2 {
+  margin: 48px 0 16px;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.prose h3 {
+  margin: 32px 0 12px;
+  font-size: clamp(19px, 1.8vw, 22px);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 18px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 24px;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+.prose a {
+  color: var(--hl);
+  text-decoration: underline;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 24px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--bg-deep);
+}
+
+/* Leadership */
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.person h3 {
+  margin-top: 12px;
+  font-size: clamp(20px, 1.8vw, 24px);
+}
+
+.person p:not(.personTitle) {
+  color: var(--muted);
+}
+
+.person a {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-darker);
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Amber tint over the original greyscale portraits (Ara's request), matching the Ember theme. */
+.amber {
+  filter: grayscale(1) sepia(0.85) saturate(1.7) hue-rotate(-12deg) contrast(1.05) brightness(0.95);
+}
+
+.personTitle {
+  color: var(--hl);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Offices and contact details */
+.offices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-style: normal;
+}
+
+.office h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+}
+
+.office .button {
+  margin-top: 8px;
+}
+
+.phone {
+  margin-top: 8px;
+  color: var(--hl);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .people,
+  .offices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .people,
+  .offices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ---- Added: badges, step/office pictures, case-study diagram, image band, textured CTA ---- */
+
+/* "Illustrative" chip on stock photos. The parent must be position: relative. */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(16, 16, 18, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stepImage,
+.officeImage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  background: var(--bg-darker);
+}
+
+.stepImage {
+  aspect-ratio: 16 / 9;
+}
+
+.officeImage {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+}
+
+.stepImage img,
+.officeImage img {
+  object-fit: cover;
+}
+
+/* Case-study diagram, inside the story row it follows */
+.storyBody {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.diagramFigure {
+  margin: 0;
+}
+
+.diagramFigure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.diagram {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  background: var(--bg-darker);
+}
+
+.diagram img {
+  object-fit: contain;
+  padding: 16px;
+}
+
+.diagramSlot {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  border-color: var(--amber-deep);
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Full-width picture between sections */
+.imageBand {
+  margin: 0;
+}
+
+.imageBandPic {
+  position: relative;
+  height: clamp(220px, 30vw, 440px);
+  overflow: hidden;
+  background: var(--bg-darker);
+}
+
+.imageBandPic img {
+  object-fit: cover;
+}
+
+.imageBandPic figcaption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(16, 16, 18, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  font-size: 12px;
+}
+
+/* CTA band with a faint photo texture: the picture is multiplied into the amber, so the dark text stays readable. */
+.ctaTextured {
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaTextured > :global(.container) {
+  position: relative;
+  z-index: 1;
+}
+
+.ctaTexture {
+  position: absolute;
+  inset: 0;
+}
+
+.ctaTexture img {
+  object-fit: cover;
+  opacity: 0.17;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
